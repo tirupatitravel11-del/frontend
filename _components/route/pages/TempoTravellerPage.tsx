@@ -1,5 +1,7 @@
 import HowToBook from "@/_components/Howtobook";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import FareDetails from "@/_components/FareDetails";
 import CabSelector from "@/_components/CabSelector";
 import TempoTravellerFaq from "@/_components/tempotraveller/TempoTravellerFaq";
@@ -19,8 +21,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function TempoTravellerPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function TempoTravellerPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
   const tempoFare = fares?.[0];
 
   return (
@@ -81,15 +83,12 @@ export default function TempoTravellerPage({ data }: any) {
       
       <HowToBook from={route.fromCity} to={route.toCity} />
 
-      <PopularRoutes
-        routes={popularRoutes || data.popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
-      <Testimonials />
+      {/* <Testimonials /> */}
       {/* 11. FAQs: Route-specific questions and answers */}
       <TempoTravellerFaq from={route.fromCity} to={route.toCity} />
+
+      <RouteBottomSections data={data} />
+
       <WhyChooseUs />
 
       <section className="relative overflow-hidden bg-stone-800 px-4 py-12 sm:px-6 lg:py-12 border-b border-white ">
@@ -132,6 +131,7 @@ export default function TempoTravellerPage({ data }: any) {
           </p>
         </div>
       </section>
+
     </>
   );
 }

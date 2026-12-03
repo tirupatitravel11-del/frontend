@@ -75,7 +75,7 @@ export default function Hotels() {
           slug: hotel.slug,
           city: citySlug,
           location: hotel.address || hotel.cab_page_id?.cityName || "",
-          image: hotel.images?.[0] || "/hotels/hotel-placeholder.jpg",
+          image: hotel.images?.[0] || "/hotels/hotelroom1.jpg",
           rating: Number(hotel.starRating || 0),
           price: Number(hotel.priceFrom || 0),
         },

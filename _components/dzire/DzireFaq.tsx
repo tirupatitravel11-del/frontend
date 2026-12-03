@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getExtraRouteFaqs, mergeRouteFaqs } from "@/app/lib/route-faq-helper";
 
 const PHONE_NUMBER = "+918726124680";
 
@@ -67,13 +68,17 @@ export default function DzireFaq({
 
   const loc = formatLocation(city, from, to);
 
-  const FAQS = [
-    { question: loc.qFare, answer: loc.aFare },
-    { question: loc.qBook, answer: loc.aBook },
-    { question: loc.qTime, answer: loc.aTime },
-    { question: loc.qOneWay, answer: loc.aOneWay },
-    { question: loc.qToll, answer: loc.aToll },
-  ];
+  const FAQS = mergeRouteFaqs(
+    [
+      { question: loc.qFare, answer: loc.aFare },
+      { question: loc.qBook, answer: loc.aBook },
+      { question: loc.qTime, answer: loc.aTime },
+      { question: loc.qOneWay, answer: loc.aOneWay },
+      { question: loc.qToll, answer: loc.aToll },
+    ],
+    getExtraRouteFaqs({ serviceLabel: "Swift Dzire Taxi", from, to, city }),
+    10,
+  );
 
   const toggle = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);

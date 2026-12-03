@@ -16,7 +16,7 @@ import {
   IndianRupee,
 } from "lucide-react";
 
-import { featuredPackages } from "@/app/constants/featuredPackages";
+import { findFallbackPackageDetail } from "@/app/constants/packageDestinations";
 
 type Props = {
   params: Promise<{
@@ -25,10 +25,17 @@ type Props = {
   }>;
 };
 
+interface ItineraryDay {
+  day: number;
+  title: string;
+  activities: string[];
+  overnight?: string;
+}
+
 // ===============================
 // HELPER: Safe Price Formatter
 // ===============================
-const formatPrice = (price: any): number => {
+const formatPrice = (price: string | number | null | undefined): number => {
   if (!price) return 0;
   // Remove any non-numeric characters (like commas or "₹") and parse to float
   const numericValue = parseFloat(String(price).replace(/[^0-9.-]+/g, ""));
@@ -52,46 +59,7 @@ async function getPackage(packageSlug: string) {
 }
 
 function getFallbackPackage(citySlug: string, packageSlug: string) {
-  const featuredPackage = featuredPackages.find(
-    (item) => item.citySlug === citySlug && item.packageSlug === packageSlug,
-  );
-
-  if (!featuredPackage) return null;
-
-  const days = Number.parseInt(featuredPackage.duration, 10) || 1;
-  // Safely format the fallback price
-  const safePrice = formatPrice(featuredPackage.price);
-
-  return {
-    title: featuredPackage.title,
-    slug: packageSlug,
-    days,
-    featuredImage: featuredPackage.image,
-    startingPrice: safePrice, // Now guaranteed to be a valid number
-    pricingBasis: "Per Person",
-    maxGuests: 8,
-    tags: ["Sightseeing", "Family Friendly", "Private Trip"],
-    shortDescription: `Explore ${featuredPackage.title} with a comfortable itinerary, scenic destinations, and memorable experiences.`,
-    description: `Enjoy a carefully planned ${featuredPackage.title} package designed for a smooth and memorable journey.`,
-    inclusions: [],
-    exclusions: [],
-    itinerary: [
-      {
-        day: 1,
-        title: "Arrival and Exploration",
-        activities: [
-          "Arrive at your destination and check in.",
-          "Begin exploring the highlights of the package.",
-        ],
-        overnight: citySlug,
-      },
-    ],
-    highlights: [
-      "Comfortable travel itinerary",
-      "Local sightseeing experiences",
-      "Dedicated trip support",
-    ],
-  };
+  return findFallbackPackageDetail(citySlug, packageSlug);
 }
 
 // ===============================
@@ -219,7 +187,7 @@ export default async function PackageDetailsPage({ params }: Props) {
               </div>
 
               <div className="mt-5 space-y-4">
-                {packageData.itinerary.map((day: any, index: number) => (
+                {packageData.itinerary.map((day: ItineraryDay, index: number) => (
                   <details
                     key={day.day}
                     open={index === 0}
@@ -271,49 +239,56 @@ export default async function PackageDetailsPage({ params }: Props) {
             </section>
 
             {/* Inclusions / Exclusions */}
-            {/* <div className="mt-6 grid gap-5 md:grid-cols-2">
-              <section className="rounded-2xl border-2 border-emerald-400 bg-emerald-50/60 p-5">
-                <div className="flex items-center gap-2">
-                  <CheckCircle2 size={18} className="text-stone-900" />
-                  <h3 className="text-base font-bold text-stone-900">
-                    Inclusions
-                  </h3>
-                </div>
+            {(packageData.inclusions?.length > 0 ||
+              packageData.exclusions?.length > 0) && (
+              <div className="mt-6 grid gap-5 md:grid-cols-2">
+                {packageData.inclusions?.length > 0 && (
+                  <section className="rounded-2xl border-2 border-emerald-400 bg-emerald-50/60 p-5">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle2 size={18} className="text-stone-900" />
+                      <h3 className="text-base font-bold text-stone-900">
+                        Inclusions
+                      </h3>
+                    </div>
 
-                <ul className="mt-3">
-                  {packageData.inclusions.map((item: string) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-3 border-b border-dashed border-emerald-300 py-2.5 text-[13px] font-medium text-stone-700 last:border-0"
-                    >
-                      <Check size={14} className="shrink-0 text-emerald-600" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </section>
+                    <ul className="mt-3">
+                      {packageData.inclusions.map((item: string) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-3 border-b border-dashed border-emerald-300 py-2.5 text-[13px] font-medium text-stone-700 last:border-0"
+                        >
+                          <Check size={14} className="shrink-0 text-emerald-600" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
 
-              <section className="rounded-2xl border-2 border-red-400 bg-red-50/60 p-5">
-                <div className="flex items-center gap-2">
-                  <XCircle size={18} className="text-stone-900" />
-                  <h3 className="text-base font-bold text-stone-900">
-                    Exclusions
-                  </h3>
-                </div>
+                {packageData.exclusions?.length > 0 && (
+                  <section className="rounded-2xl border-2 border-red-400 bg-red-50/60 p-5">
+                    <div className="flex items-center gap-2">
+                      <XCircle size={18} className="text-stone-900" />
+                      <h3 className="text-base font-bold text-stone-900">
+                        Exclusions
+                      </h3>
+                    </div>
 
-                <ul className="mt-3">
-                  {packageData.exclusions.map((item: string) => (
-                    <li
-                      key={item}
-                      className="flex items-center gap-3 border-b border-dashed border-red-300 py-2.5 text-[13px] font-medium text-stone-700 last:border-0"
-                    >
-                      <X size={14} className="shrink-0 text-red-500" />
-                      {item}
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            </div> */}
+                    <ul className="mt-3">
+                      {packageData.exclusions.map((item: string) => (
+                        <li
+                          key={item}
+                          className="flex items-center gap-3 border-b border-dashed border-red-300 py-2.5 text-[13px] font-medium text-stone-700 last:border-0"
+                        >
+                          <X size={14} className="shrink-0 text-red-500" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+              </div>
+            )}
 
             {/* Highlights */}
             <section className="mt-6 rounded-2xl bg-white p-5 shadow">

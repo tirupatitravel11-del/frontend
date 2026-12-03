@@ -149,6 +149,14 @@ export async function generateMetadata({
     offer: pricing.offer,
     cta: omitBookNow ? "" : pricing.cta,
     description: routeDescription,
+    canonicalPath: `/route/${pageSlug}`,
+    keywords: [
+      primaryKeyword,
+      `${fromCity} to ${toCity} cab`,
+      `${fromCity} to ${toCity} taxi service`,
+      `${fromCity} to ${toCity} ${pageTypeLabel.toLowerCase()}`,
+      "Tirupati Travels",
+    ],
   });
 }
 export default async function Page({
@@ -159,7 +167,7 @@ export default async function Page({
   const { pageSlug } = await params;
 
   const data = await getRoutePage(pageSlug);
-  console.log(data, "fjddddd");
+  // console.log(data, "fjddddd");
 
   if (!data) {
     notFound();
@@ -205,10 +213,10 @@ export default async function Page({
     case "24-seater-tempo-traveller":
       return <TwentyFourSeaterTempoTravellerPage data={data} />;
     default:
-      console.log(
-        "Unmatched pageType fell through to 404:",
-        data?.page?.pageType,
-      );
+      // console.log(
+      //   "Unmatched pageType fell through to 404:",
+      //   data?.page?.pageType,
+      // );
       notFound();
   }
 }

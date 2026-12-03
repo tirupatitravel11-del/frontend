@@ -6,7 +6,9 @@ import EtiosStorySection from "@/_components/Etios/EtiosStorySection";
 import FareDetails from "@/_components/FareDetails";
 import CabSelector from "@/_components/CabSelector";
 import HowToBook from "@/_components/Howtobook";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import Testimonials from "@/app/components/Home/Testimonials";
 import {
   RouteOverviewSection,
@@ -19,8 +21,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function EtiosTaxiPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function EtiosTaxiPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
   const etiosFare = fares?.[0];
 
   return (
@@ -78,15 +80,12 @@ export default function EtiosTaxiPage({ data }: any) {
       {/* Supporting Sections */}
       <EtiosStorySection />
       <EtiosAirport />
-      <PopularRoutes
-        routes={popularRoutes || data.popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
-      <Testimonials />
+      {/* <Testimonials /> */}
       {/* 11. FAQs: Route-specific questions and answers */}
       <EtiosFaq from={route.fromCity} to={route.toCity} />
+
+      <RouteBottomSections data={data} />
+
       <HowToBook from={route.fromCity} to={route.toCity} />
 
       <section className="relative overflow-hidden bg-stone-800 px-4 py-12 sm:px-6 lg:py-12 border-b border-white ">
@@ -130,6 +129,7 @@ export default function EtiosTaxiPage({ data }: any) {
           </p>
         </div>
       </section>
+
     </>
   );
 }

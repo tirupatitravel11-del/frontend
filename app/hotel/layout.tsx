@@ -3,7 +3,39 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Hotels in India | Affordable Stays & 10% Off | Tirupati Travels",
   description:
-    "Find and book hotels across India with affordable stays, comfortable rooms and convenient booking support. Explore hotels in Tirupati and other cities.",
+    "Find and book verified hotels across India with affordable stays, comfortable rooms, transparent pricing, and 24/7 booking support. Explore budget, family, and luxury hotels in Delhi, Mumbai, Jaipur, Goa, and more.",
+  keywords: [
+    "hotel booking India",
+    "affordable hotels in India",
+    "budget hotels",
+    "luxury resorts India",
+    "family hotels",
+    "Tirupati Travels hotels",
+    "online hotel booking",
+    "verified stays India",
+  ],
+  alternates: {
+    canonical: "https://tirupatitravel.in/hotel",
+  },
+  openGraph: {
+    title: "Hotels in India | Affordable Stays & 10% Off | Tirupati Travels",
+    description:
+      "Book comfortable, verified hotels across India with transparent pricing, flexible check-in options, and dedicated customer support.",
+    url: "https://tirupatitravel.in/hotel",
+    siteName: "Tirupati Travels",
+    type: "website",
+    locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hotels in India | Affordable Stays & 10% Off | Tirupati Travels",
+    description:
+      "Discover verified budget, family, business, and luxury hotels across India with Tirupati Travels.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function HotelLayout({

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Star } from "lucide-react";
 
 interface Hotel {
-  cab_page_id: any;
+  cab_page_id?: { slug?: string } | null;
   _id: string;
   name: string;
   slug: string;
@@ -94,13 +94,14 @@ export default function HotelResults({
           const hotelImage =
             hotel.images && hotel.images.length > 0
               ? hotel.images[0]
-              : "/hotels/hotel-placeholder.jpg";
+              : "/hotels/hotelroom1.jpg";
+
+          const hotelCitySlug = hotel.cab_page_id?.slug || hotel.city || "india";
 
           return (
             <Link
               key={hotel._id}
-              href={`/hotel/${hotel.cab_page_id.slug
-}/${hotelSlug}`}
+              href={`/hotel/${hotelCitySlug}/${hotelSlug}`}
               className="block"
             >
               <div className="overflow-hidden rounded-xl border border-stone-200 bg-white shadow-sm transition hover:border-blue-300 hover:shadow-md">

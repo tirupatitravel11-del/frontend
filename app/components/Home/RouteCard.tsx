@@ -1,5 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
 import { ArrowRight, Clock3, Route } from "lucide-react";
 
 interface RouteCardProps {
@@ -11,9 +10,6 @@ interface RouteCardProps {
   popular: boolean;
 }
 
-// Helper function to format city names for URLs
-const generateSlug = (city: string) => city.toLowerCase().replace(/\s+/g, "-");
-
 export default function RouteCard({
   from,
   to,
@@ -22,9 +18,6 @@ export default function RouteCard({
   image,
   popular,
 }: RouteCardProps) {
-  // Generate the dynamic URL for this specific route
-  const routeUrl = `/route/${generateSlug(from)}-to-${generateSlug(to)}-taxi`;
-
   return (
     <div className="group overflow-hidden rounded-3xl bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl">
       <div className="relative h-[280px] overflow-hidden">
@@ -61,14 +54,11 @@ export default function RouteCard({
           <span>{duration}</span>
         </div>
 
-        {/* Updated to use the dynamic route URL */}
-        <Link
-          href={routeUrl}
-          className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-white transition hover:opacity-90"
-        >
+        {/* Visual CTA button (navigation is handled by the outer Link in PopularRoutes) */}
+        <span className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-white transition hover:opacity-90">
           Book This Route
           <ArrowRight size={18} />
-        </Link>
+        </span>
       </div>
     </div>
   );

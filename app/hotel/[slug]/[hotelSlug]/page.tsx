@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 
 // import HotelRooms from "@/app/components/Hotels/HotelRooms"; // Kept commented as in original
-import { featuredHotels } from "@/app/constants/hotels";
+import { featuredHotels, moreHotels } from "@/app/constants/hotels";
+import { hotels as curatedCityHotels } from "@/app/constants/hotelsdetails";
 
 interface Room {
   roomName: string;
@@ -51,11 +52,20 @@ const fallbackAmenities = [
 const WHATSAPP_NUMBER = "918726124680";
 
 function createFallbackHotel(citySlug: string, hotelSlug: string): Hotel {
+  const curatedMatch = curatedCityHotels.find(
+    (item) => item.city === citySlug && item.slug === hotelSlug,
+  );
+  const moreMatch = moreHotels.find(
+    (item) => item.city === citySlug && item.slug === hotelSlug,
+  );
   const featuredHotel = featuredHotels.find(
     (item) => item.city === citySlug && item.slug === hotelSlug,
   );
+
+  const matched = curatedMatch || moreMatch || featuredHotel;
+  const formattedCity = `${citySlug.charAt(0).toUpperCase()}${citySlug.slice(1)}`;
   const name =
-    featuredHotel?.name ||
+    matched?.name ||
     hotelSlug
       .split("-")
       .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
@@ -66,15 +76,16 @@ function createFallbackHotel(citySlug: string, hotelSlug: string): Hotel {
     name,
     slug: hotelSlug,
     city: citySlug,
-    address:
-      featuredHotel?.location ||
-      `${citySlug.charAt(0).toUpperCase()}${citySlug.slice(1)}, India`,
-    description: `${name} offers a comfortable stay in ${citySlug.charAt(0).toUpperCase()}${citySlug.slice(1)}, with convenient access to local attractions and essential guest facilities.`,
-    amenities: [],
-    images: featuredHotel ? [featuredHotel.image] : [],
-    starRating: featuredHotel?.rating || 4,
-    priceFrom: featuredHotel?.price || 0,
-    priceTo: featuredHotel?.price || 0,
+    address: matched?.location || `${formattedCity}, India`,
+    description:
+      curatedMatch?.description ||
+      `${name} offers a comfortable stay in ${matched?.location || formattedCity}, with convenient access to local attractions, clean rooms, and essential guest facilities.`,
+    amenities:
+      curatedMatch?.amenities || moreMatch?.amenities || [],
+    images: matched?.image ? [matched.image] : ["/hotels/hotelroom1.jpg"],
+    starRating: matched?.rating || 4,
+    priceFrom: matched?.price || 3999,
+    priceTo: matched?.price || 3999,
     rooms: [],
   };
 }
@@ -92,16 +103,25 @@ export default function HotelDetailsPage() {
   useEffect(() => {
     if (!citySlug || !hotelSlug) return;
 
+    let active = true;
+
     const fetchHotel = async () => {
       try {
-        setLoading(true);
-
         const response = await axios.get(
           `${process.env.apiUrl}/api/hotel/${citySlug}`,
           {
             withCredentials: true,
+            validateStatus: (status) =>
+              (status >= 200 && status < 300) || status === 404,
           },
         );
+
+        if (!active) return;
+
+        if (response.status === 404 || !response.data?.success) {
+          setHotel(createFallbackHotel(citySlug, hotelSlug));
+          return;
+        }
 
         const hotels: Hotel[] = response.data?.hotels || [];
 
@@ -111,20 +131,19 @@ export default function HotelDetailsPage() {
 
         setHotel(foundHotel || createFallbackHotel(citySlug, hotelSlug));
       } catch (error) {
-        console.error("GET HOTEL ERROR:", error);
-
-        if (axios.isAxiosError(error)) {
-          console.error("Status:", error.response?.status);
-          console.error("Response:", error.response?.data);
-        }
-
+        if (!active) return;
+        console.warn("Hotel lookup fallback used:", error);
         setHotel(createFallbackHotel(citySlug, hotelSlug));
       } finally {
-        setLoading(false);
+        if (active) setLoading(false);
       }
     };
 
     fetchHotel();
+
+    return () => {
+      active = false;
+    };
   }, [citySlug, hotelSlug]);
 
   // -------------------------
@@ -192,7 +211,7 @@ export default function HotelDetailsPage() {
   const hotelImage =
     hotel.images?.length > 0
       ? hotel.images[0]
-      : "/hotels/hotel-placeholder.jpg";
+      : "/hotels/hotelroom1.jpg";
 
   return (
     <main className="min-h-screen bg-stone-50">

@@ -1,19 +1,13 @@
-import TrustPoints from "../components/Cab/Cabhub/TrustbelowForm";
-import HotelsSection from "../components/Home/HotelSection";
-import TestimonialCard from "../components/Home/TestimonialCard";
-import Testimonials from "../components/Home/Testimonials";
-import BrowseMoreHotels from "../components/Hotels/BrowseMoreHotels";
 import HotelAmenities from "../components/Hotels/HotelAmenities";
-import HotelBookingProcess from "../components/Hotels/HotelBookingProcess";
-import HotelCategories from "../components/Hotels/HotelCategories";
 import HotelFAQ from "../components/Hotels/HotelFAQ";
 import HotelFilters from "../components/Hotels/HotelFilters";
+import HotelMoreDetails from "../components/Hotels/HotelMoreDetails";
 import HotelOffers from "../components/Hotels/HotelOffers";
 import Hotels from "../components/Hotels/Hotels";
-import HotelTrustPoints from "../components/Hotels/HotelTrustPoints";
 import PopularDestinations from "../components/Hotels/PopularDestinations";
 import WhyBookWithUsHotels from "../components/Hotels/WhyBookWithUsHotels";
-import WhyBookWithUs from "../components/Hotels/WhyBookWithUsHotels";
+import BrowseMoreHotels from "../components/Hotels/BrowseMoreHotels";
+import Testimonials from "../components/Home/Testimonials";
 
 export default function HotelsPage() {
   return (
@@ -70,6 +64,7 @@ export default function HotelsPage() {
 
       <WhyBookWithUsHotels />
       <HotelAmenities />
+      <HotelMoreDetails />
       {/* <HotelBookingProcess /> */}
       <Testimonials />
       <HotelFAQ />

@@ -2,7 +2,9 @@ import CabSelector from "@/_components/CabSelector";
 import FareDetails from "@/_components/FareDetails";
 import Hero from "@/_components/Hero";
 import HowToBook from "@/_components/Howtobook";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import TaxiFaq from "@/_components/TaxiFaq";
 import WhyChooseUs from "@/_components/WhyChooseUs";
 import Testimonials from "@/app/components/Home/Testimonials";
@@ -17,8 +19,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function TaxiPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function TaxiPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
 
   return (
     <>
@@ -66,21 +68,17 @@ export default function TaxiPage({ data }: any) {
       {/* 10. Nearby Pickup Areas: Relevant pickup localities */}
       <RouteNearbyPickupAreasSection route={route} />
 
-      {/* 11. FAQs: Route-specific questions and answers */}
-      <TaxiFaq from={data.route.fromCity} to={data.route.toCity} />
+      
 
       {/* 12. Booking Information: Cancellation, waiting, luggage, booking process */}
       <RouteBookingInfoSection route={route} />
 
       {/* Supporting Sections */}
-      <PopularRoutes
-        routes={popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
+      {/* <Testimonials /> */}
+      {/* 11. FAQs: Route-specific questions and answers */}
+      <TaxiFaq from={data.route.fromCity} to={data.route.toCity} />
 
-      <Testimonials />
+      <RouteBottomSections data={data} />
 
       <HowToBook from={route.fromCity} to={route.toCity} />
 
@@ -129,6 +127,7 @@ export default function TaxiPage({ data }: any) {
           </p>
         </div>
       </section>
+
     </>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getExtraRouteFaqs, mergeRouteFaqs } from "@/app/lib/route-faq-helper";
 
 type Faq = {
   question: string;
@@ -45,7 +46,13 @@ export default function TempoTravellerFaq({
     },
   ];
 
-  const finalFaqs = faqs ?? TEMPO_TRAVELLER_FAQS;
+  const finalFaqs =
+    faqs ??
+    mergeRouteFaqs(
+      TEMPO_TRAVELLER_FAQS,
+      getExtraRouteFaqs({ serviceLabel: "Tempo Traveller", from, to }),
+      10,
+    );
 
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -53,8 +60,25 @@ export default function TempoTravellerFaq({
     setOpenIndex(openIndex === index ? null : index);
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: finalFaqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
-    <section className="bg-stone-50 py-12 sm:py-12">
+    <section className="bg-stone-50 py-12 sm:py-12" id="faq">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="mb-10 text-center">
           <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-gold">

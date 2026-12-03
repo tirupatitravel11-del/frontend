@@ -6,7 +6,9 @@ import ErtigaTaxiHero from "@/_components/Ertiga/ErtigaTaxiHero";
 import VehicleComparison from "@/_components/Ertiga/VehicleComparison";
 import FareDetails from "@/_components/FareDetails";
 import HowToBook from "@/_components/Howtobook";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import WhyChooseUs from "@/_components/WhyChooseUs";
 import Testimonials from "@/app/components/Home/Testimonials";
 import {
@@ -20,8 +22,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function ErtigaTaxiPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function ErtigaTaxiPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
   const ertigaFare = fares?.[0];
 
   return (
@@ -58,6 +60,8 @@ export default function ErtigaTaxiPage({ data }: any) {
 
       {/* 8. Cab Options: Sedan, SUV, Innova, Tempo Traveller */}
       <VehicleComparison fares={ertigaFare} />
+      {/* Supporting Sections */}
+      <ErtigaStorySection />
       <CabSelector
         from={route.fromCity}
         to={route.toCity}
@@ -76,20 +80,16 @@ export default function ErtigaTaxiPage({ data }: any) {
       {/* 12. Booking Information: Cancellation, waiting, luggage, booking process */}
       <RouteBookingInfoSection route={route} />
 
-      {/* Supporting Sections */}
-      <ErtigaStorySection />
+      
       <ErtigaAdvantage />
       <HowToBook from={route.fromCity} to={route.toCity} />
 
-      <PopularRoutes
-        routes={popularRoutes || data.popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
-      <Testimonials />
+      {/* <Testimonials /> */}
       {/* 11. FAQs: Route-specific questions and answers */}
       <ErtigaFaq from={route.fromCity} to={route.toCity} />
+
+      <RouteBottomSections data={data} />
+
       <WhyChooseUs />
 
       <section className="relative overflow-hidden bg-stone-800 px-4 py-12 sm:px-6 lg:py-12 border-b border-white ">
@@ -133,6 +133,7 @@ export default function ErtigaTaxiPage({ data }: any) {
           </p>
         </div>
       </section>
+
     </>
   );
 }

@@ -1,5 +1,7 @@
 import HowToBook from "@/_components/Howtobook";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import AirportSpotlight from "@/_components/sedan/AirportSpotlight";
 import SedanFaq from "@/_components/sedan/SedanFaq";
 import SedanFitGuide from "@/_components/sedan/SedanFitGuide";
@@ -20,8 +22,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function SedansedanPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function SedansedanPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
   const sedanFare = data.fares?.[0];
 
   return (
@@ -30,7 +32,7 @@ export default function SedansedanPage({ data }: any) {
       <SedanHero
         from={data.route.fromCity}
         to={data.route.toCity}
-        vehicle={data.vehicle}
+        vehicle={data.vehicle || vehicles[0]}
         fare={sedanFare}
       />
 
@@ -81,16 +83,13 @@ export default function SedansedanPage({ data }: any) {
       <SedanFitGuide fares={fares || data.fares} />
       <HowToBook from={route.fromCity} to={route.toCity} />
 
-      <PopularRoutes
-        routes={popularRoutes || data.popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
       <AirportSpotlight />
-      <Testimonials />
+      {/* <Testimonials /> */}
       {/* 11. FAQs: Route-specific questions and answers */}
       <SedanFaq from={data.route.fromCity} to={data.route.toCity} />
+
+      <RouteBottomSections data={data} />
+
       <WhyChooseUs />
 
       {/* Final CTA Banner */}
@@ -134,6 +133,7 @@ export default function SedansedanPage({ data }: any) {
           </p>
         </div>
       </section>
+
     </>
   );
 }

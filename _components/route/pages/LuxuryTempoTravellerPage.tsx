@@ -4,7 +4,9 @@ import LuxuryFareTable from "@/_components/luxuryTempoTraveller/LuxuryFareTable"
 import LuxuryFleetDetails from "@/_components/luxuryTempoTraveller/LuxuryFleetDetails";
 import LuxuryTempoTravellerCitySection from "@/_components/luxuryTempoTraveller/LuxuryTempoTravellerCitySection";
 import LuxuryTempoHero from "@/_components/luxuryTempoTraveller/LuxxuryTempoHero";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import FareDetails from "@/_components/FareDetails";
 import CabSelector from "@/_components/CabSelector";
 import WhyChooseUs from "@/_components/WhyChooseUs";
@@ -22,8 +24,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function LuxuryTempoTravellerPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function LuxuryTempoTravellerPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
   const tempoVehicles = VEHICLES.filter(
     (vehicle) =>
       vehicle.cabType === "Tempo Traveller" ||
@@ -113,16 +115,13 @@ export default function LuxuryTempoTravellerPage({ data }: any) {
       
       <HowToBook from={route.fromCity} to={route.toCity} />
 
-      <PopularRoutes
-        routes={popularRoutes || data.popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
       <WhyChooseUs />
-      <Testimonials />
+      {/* <Testimonials /> */}
        {/* 11. FAQs: Route-specific questions and answers */}
       <LuxuryTempoFaq from={route.fromCity} to={route.toCity} />
+
+      <RouteBottomSections data={data} />
+
 
       <section className="relative overflow-hidden bg-stone-800 px-4 py-12 sm:px-6 lg:py-12 border-b border-white ">
         <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-gold/10 blur-3xl" />
@@ -158,6 +157,7 @@ export default function LuxuryTempoTravellerPage({ data }: any) {
           </div>
         </div>
       </section>
+
     </>
   );
 }

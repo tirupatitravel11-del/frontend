@@ -17,7 +17,7 @@ import ImageResize from "tiptap-extension-resize-image";
 import Link from '@tiptap/extension-link'
 
 const BlogViewer = ({ content }: any) => {
-  console.log(content)
+  // console.log(content)
   const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {

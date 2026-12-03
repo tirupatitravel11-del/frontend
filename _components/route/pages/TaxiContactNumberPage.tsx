@@ -3,7 +3,9 @@ import BookingInformation from "@/_components/ContactNumber/BookingInformation";
 import ContactHero from "@/_components/ContactNumber/ContactHero";
 import FareDetails from "@/_components/FareDetails";
 import HowToBook from "@/_components/Howtobook";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import TaxiFaq from "@/_components/TaxiFaq";
 import WhyChooseUs from "@/_components/WhyChooseUs";
 import Testimonials from "@/app/components/Home/Testimonials";
@@ -18,8 +20,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function ContactPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function ContactPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
   const heroFare = fares?.[0];
 
   return (
@@ -76,15 +78,12 @@ export default function ContactPage({ data }: any) {
       <HowToBook from={route.fromCity} to={route.toCity} />
 
       {/* Supporting Sections */}
-      <PopularRoutes
-        routes={popularRoutes || data.popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
-      <Testimonials />
+      {/* <Testimonials /> */}
       {/* 11. FAQs: Route-specific questions and answers */}
       <TaxiFaq from={route.fromCity} to={route.toCity} />
+
+      <RouteBottomSections data={data} />
+
       <WhyChooseUs />
 
       <section className="relative overflow-hidden bg-stone-800 px-4 py-12 sm:px-6 lg:py-12 border-b border-white ">
@@ -121,6 +120,7 @@ export default function ContactPage({ data }: any) {
           </div>
         </div>
       </section>
+
     </>
   );
 }

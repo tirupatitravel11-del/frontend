@@ -9,6 +9,7 @@ import { Compass } from "lucide-react";
 import WhyChooseUs from "@/_components/WhyChooseUs";
 import PackageFAQ from "../components/Package/PackageFAQ";
 import PackageCTA from "../components/Package/PackageCTA";
+import PackageMoreDetails from "../components/Package/PackageMoreDetails";
 
 const heroImages = [
   "/packages/kashmir_package.webp",
@@ -134,6 +135,8 @@ export default function PackagePage() {
         <PopularDestinations />
         {/* <PopularPackageDestinations/> */}
         <PackageOffers />
+
+        <PackageMoreDetails />
 
         <WhyChooseUs />
 

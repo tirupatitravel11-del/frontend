@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getExtraRouteFaqs, mergeRouteFaqs } from "@/app/lib/route-faq-helper";
 
 const PHONE_NUMBER = "+918726124680";
 
@@ -69,13 +70,17 @@ export default function SuvFaqTaxi({
 
     const loc = formatLocation(city, from, to);
 
-    const FAQS = [
-        { question: loc.qCost, answer: loc.aCost },
-        { question: loc.qBook, answer: loc.aBook },
-        { question: loc.qTime, answer: loc.aTime },
-        { question: loc.qPass, answer: loc.aPass },
-        { question: loc.qToll, answer: loc.aToll },
-    ];
+    const FAQS = mergeRouteFaqs(
+        [
+            { question: loc.qCost, answer: loc.aCost },
+            { question: loc.qBook, answer: loc.aBook },
+            { question: loc.qTime, answer: loc.aTime },
+            { question: loc.qPass, answer: loc.aPass },
+            { question: loc.qToll, answer: loc.aToll },
+        ],
+        getExtraRouteFaqs({ serviceLabel: "SUV Taxi", from, to, city }),
+        10,
+    );
 
     const toggle = (index: number) => {
         setOpenIndex(openIndex === index ? null : index);

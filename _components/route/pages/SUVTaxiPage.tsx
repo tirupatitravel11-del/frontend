@@ -1,5 +1,7 @@
 import HowToBook from "@/_components/Howtobook";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import OutstationSpotlight from "@/_components/SUV/OutstationSpotlight";
 import SuvFaq from "@/_components/SUV/SuvFaq";
 import SuvFitGuide from "@/_components/SUV/SuvFitGuide";
@@ -20,8 +22,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function SUVTaxiPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function SUVTaxiPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
   const suvFare = data.fares?.[4] || data.fares?.[0];
 
   
@@ -80,18 +82,15 @@ export default function SUVTaxiPage({ data }: any) {
       <SuvFitGuide />
       <HowToBook from={route.fromCity} to={route.toCity} />
 
-      <PopularRoutes
-        routes={popularRoutes || data.popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
       <OutstationSpotlight />
-      <Testimonials />
+      {/* <Testimonials /> */}
 
       
       {/* 11. FAQs: Route-specific questions and answers */}
       <SuvFaq from={data.route.fromCity} to={data.route.toCity} />
+
+      <RouteBottomSections data={data} />
+
       <WhyChooseUs />
 
       {/* Final CTA Banner */}
@@ -135,6 +134,7 @@ export default function SUVTaxiPage({ data }: any) {
           </p>
         </div>
       </section>
+
     </>
   );
 }

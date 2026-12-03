@@ -48,8 +48,8 @@ export default function AmazeFleetDetails({
   fares,
   vehicles,
 }: AmazeFleetDetailsProps) {
-  console.log(fares, "fleet fares");
-  console.log(vehicles, "fleet vehicles");
+  // console.log(fares, "fleet fares");
+  // console.log(vehicles, "fleet vehicles");
 
   return (
     // <section className="bg-white py-12 sm:py-16">
@@ -187,8 +187,8 @@ export default function AmazeFleetDetails({
               (item) => item.vehicleId === vehicle.slug
             );
 
-            console.log("Vehicle:", vehicle);
-            console.log("Matching Fare:", fare);
+            // console.log("Vehicle:", vehicle);
+            // console.log("Matching Fare:", fare);
 
             return (
               <article

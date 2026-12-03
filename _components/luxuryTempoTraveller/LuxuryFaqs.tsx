@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getExtraRouteFaqs, mergeRouteFaqs } from "@/app/lib/route-faq-helper";
 
 const PHONE_NUMBER = "+918726124680";
 
@@ -68,13 +69,17 @@ export default function LuxuryFaqs({
 
   const loc = formatLocation(city, from, to);
 
-  const FAQS = [
-    { question: loc.qCost, answer: loc.aCost },
-    { question: loc.qBook, answer: loc.aBook },
-    { question: loc.qPass, answer: loc.aPass },
-    { question: loc.qOneWay, answer: loc.aOneWay },
-    { question: loc.qAirport, answer: loc.aAirport },
-  ];
+  const FAQS = mergeRouteFaqs(
+    [
+      { question: loc.qCost, answer: loc.aCost },
+      { question: loc.qBook, answer: loc.aBook },
+      { question: loc.qPass, answer: loc.aPass },
+      { question: loc.qOneWay, answer: loc.aOneWay },
+      { question: loc.qAirport, answer: loc.aAirport },
+    ],
+    getExtraRouteFaqs({ serviceLabel: "Luxury Tempo Traveller", from, to, city }),
+    10,
+  );
 
   const toggle = (index: number) => {
     setOpenIndex(openIndex === index ? null : index);

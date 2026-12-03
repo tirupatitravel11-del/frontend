@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const BOOKING_PHONE = "+918726124680";
+const SITE_URL = "https://tirupatitravel.in";
 
 type SeoMetadataInput = {
   primaryKeyword: string;
@@ -9,15 +9,18 @@ type SeoMetadataInput = {
   offer?: string;
   cta?: string;
   customTitle?: string;
+  canonicalPath?: string;
+  keywords?: string[];
 };
 
 export function createSeoMetadata({
   primaryKeyword,
   description,
   price,
-  offer = "10% Off",
   cta = "Book Now",
   customTitle,
+  canonicalPath,
+  keywords,
 }: SeoMetadataInput): Metadata {
   let title = customTitle;
 
@@ -41,8 +44,43 @@ export function createSeoMetadata({
     }
   }
 
+  const canonicalUrl = canonicalPath
+    ? `${SITE_URL}${canonicalPath.startsWith("/") ? canonicalPath : `/${canonicalPath}`}`
+    : undefined;
+
   return {
     title,
     description: `${description}`,
+    ...(keywords && keywords.length > 0 ? { keywords } : {}),
+    ...(canonicalUrl
+      ? {
+          alternates: {
+            canonical: canonicalUrl,
+          },
+          openGraph: {
+            title,
+            description: `${description}`,
+            url: canonicalUrl,
+            siteName: "Tirupati Travels",
+            type: "website",
+            locale: "en_IN",
+          },
+          twitter: {
+            card: "summary_large_image",
+            title,
+            description: `${description}`,
+          },
+        }
+      : {}),
+    robots: {
+      index: true,
+      follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        "max-snippet": -1,
+        "max-image-preview": "large",
+      },
+    },
   };
 }

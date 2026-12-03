@@ -6,7 +6,9 @@ import SixteenSeaterTempoFaq from "@/_components/16seatTempo/SixteenSeaterTempoF
 import SixteenSeaterTempoFare from "@/_components/16seatTempo/SixteenSeaterTempoFare";
 import SixteenSeaterTempoHero from "@/_components/16seatTempo/SixteenSeaterTempoHero";
 import HowToBook from "@/_components/Howtobook";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import FareDetails from "@/_components/FareDetails";
 import CabSelector from "@/_components/CabSelector";
 import WhyChooseUs from "@/_components/WhyChooseUs";
@@ -25,9 +27,9 @@ import {
 export default function SixteenSeaterTempoTravellerPage({
   data,
 }: {
-  data: any;
+  data: RoutePageData;
 }) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+  const { route, page, vehicles, fares } = data;
   const tempoFare = fares?.[0];
 
   return (
@@ -93,16 +95,13 @@ export default function SixteenSeaterTempoTravellerPage({
       <SixteenSeaterGroupBenefits />
       <HowToBook from={route.fromCity} to={route.toCity} />
 
-      <PopularRoutes
-        routes={popularRoutes || data.popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
-      <Testimonials />
+      {/* <Testimonials /> */}
       
       {/* 11. FAQs: Route-specific questions and answers */}
       <SixteenSeaterTempoFaq from={route.fromCity} to={route.toCity} />
+
+      <RouteBottomSections data={data} />
+
       <WhyChooseUs />
 
       <section className="relative overflow-hidden bg-stone-800 px-4 py-12 sm:px-6 lg:py-12 border-b border-white ">
@@ -139,6 +138,7 @@ export default function SixteenSeaterTempoTravellerPage({
           </div>
         </div>
       </section>
+
     </>
   );
 }
