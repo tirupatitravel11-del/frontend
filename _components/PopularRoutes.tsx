@@ -48,11 +48,11 @@ export default function PopularRoutes({
 
         <div className="mb-8 max-w-7xl sm:mb-10">
           <p className="mb-2 text-xs font-semibold uppercase tracking-widest text-gold sm:text-sm">
-            Popular Routes
+            Top Routes
           </p>
 
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
-            {title || `Popular ${from} to ${to} Routes`}
+            {title || `Top ${from} to ${to} Routes`}
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">

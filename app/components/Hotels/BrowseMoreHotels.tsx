@@ -3,87 +3,7 @@
 import Link from "next/link";
 import { ArrowRight, MapPin, Star, Wifi, Coffee, Car } from "lucide-react";
 
-// Mock data for "More Hotels" across major Indian cities
-const moreHotels = [
-  {
-    id: 101,
-    name: "The Grand Mumbai",
-    slug: "the-grand-mumbai",
-    city: "mumbai",
-    location: "Andheri West, Mumbai",
-    image:
-      "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=600&h=400&fit=crop",
-    rating: 4.8,
-    reviews: 1240,
-    price: 4500,
-    amenities: ["Free WiFi", "Pool", "Spa"],
-  },
-  {
-    id: 102,
-    name: "Royal Heritage Haveli",
-    slug: "royal-heritage-haveli",
-    city: "jaipur",
-    location: "Pink City, Jaipur",
-    image:
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&h=400&fit=crop",
-    rating: 4.9,
-    reviews: 856,
-    price: 6200,
-    amenities: ["Free Breakfast", "Parking", "Pool"],
-  },
-  {
-    id: 103,
-    name: "ITC Gardenia",
-    slug: "itc-gardenia",
-    city: "bangalore",
-    location: "Richmond Town, Bangalore",
-    image:
-      "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=600&h=400&fit=crop",
-    rating: 4.7,
-    reviews: 2100,
-    price: 5800,
-    amenities: ["Free WiFi", "Gym", "Restaurant"],
-  },
-  {
-    id: 104,
-    name: "Taj Exotica",
-    slug: "taj-exotica",
-    city: "goa",
-    location: "Benaulim, Goa",
-    image:
-      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=600&h=400&fit=crop",
-    rating: 4.9,
-    reviews: 3400,
-    price: 12500,
-    amenities: ["Beach Access", "Pool", "Spa"],
-  },
-  {
-    id: 105,
-    name: "JW Marriott",
-    slug: "jw-marriott",
-    city: "pune",
-    location: "Senapati Bapat Marg, Pune",
-    image:
-      "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600&h=400&fit=crop",
-    rating: 4.6,
-    reviews: 980,
-    price: 5200,
-    amenities: ["Free WiFi", "Parking", "Gym"],
-  },
-  {
-    id: 106,
-    name: "The Leela Palace",
-    slug: "the-leela-palace",
-    city: "delhi",
-    location: "Chanakyapuri, Delhi",
-    image:
-      "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=600&h=400&fit=crop",
-    rating: 4.8,
-    reviews: 1560,
-    price: 8900,
-    amenities: ["Free Breakfast", "Spa", "Pool"],
-  },
-];
+import { moreHotels } from "@/app/constants/hotels";
 
 export default function MoreHotels() {
   return (
@@ -99,7 +19,7 @@ export default function MoreHotels() {
               Explore More Top Hotels
             </h2>
             <p className="mt-5 max-w-2xl text-base leading-7 text-stone-600 md:text-lg">
-              Handpicked premium and budget-friendly stays across India's most
+              Handpicked premium and budget-friendly stays across India&apos;s most
               vibrant cities for an unforgettable experience.
             </p>
           </div>

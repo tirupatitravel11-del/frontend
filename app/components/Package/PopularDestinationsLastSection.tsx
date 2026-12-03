@@ -129,7 +129,7 @@ export default function PopularDestinationsLastSection() {
                 className="min-w-0 flex-[0_0_90%] pl-6 sm:flex-[0_0_60%] md:flex-[0_0_48%] lg:flex-[0_0_42%] xl:flex-[0_0_33.333%]"
               >
                 <Link
-                 href={`/packages/destination/${destination.slug}`}
+                  href={`/packages/${destination.slug}`}
                   className="group block h-full"
                 >
                   <article className="flex h-full flex-col overflow-hidden rounded-[2rem] border border-white/70 bg-white shadow-[0_20px_45px_rgba(15,23,42,0.08)] transition-all duration-500 group-hover:-translate-y-2 group-hover:shadow-[0_30px_80px_rgba(15,23,42,0.16)]">

@@ -3,7 +3,9 @@ import AmazeFitGuide from "@/_components/amaze/AmazeFitGuide";
 import AmazeFleetDetails from "@/_components/amaze/AmazeFleetDetails";
 import AmazeHero from "@/_components/amaze/AmazeHero";
 import HowToBook from "@/_components/Howtobook";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import WhyChooseUs from "@/_components/WhyChooseUs";
 import Testimonials from "@/app/components/Home/Testimonials";
 import FareDetails from "@/_components/FareDetails";
@@ -19,8 +21,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function AmazeTaxiPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function AmazeTaxiPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
   const amazeFare = data.fares?.[0];
 
   return (
@@ -79,17 +81,16 @@ export default function AmazeTaxiPage({ data }: any) {
       <AmazeFitGuide fares={amazeFare} />
       <HowToBook from={route.fromCity} to={route.toCity} />
 
-      <PopularRoutes
-        routes={popularRoutes || data.popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
       <WhyChooseUs />
-      <Testimonials />
+      {/* <Testimonials /> */}
+
+
 
        {/* 11. FAQs: Route-specific questions and answers */}
       <AmazeFaq from={data.route.fromCity} to={data.route.toCity} />
+
+      <RouteBottomSections data={data} />
+
 
       {/* Final CTA Banner */}
       <section className="relative overflow-hidden bg-stone-800 px-4 py-12 sm:px-6 lg:py-12 border-b border-white">
@@ -132,6 +133,7 @@ export default function AmazeTaxiPage({ data }: any) {
           </p>
         </div>
       </section>
+
     </>
   );
 }

@@ -5,7 +5,9 @@ import InnovaCrystaHero from "@/_components/InnovaCrysta/InnovaCrystaHero";
 import InnovaFleetDetails from "@/_components/InnovaCrysta/InnovaFleetDetails";
 import FareDetails from "@/_components/FareDetails";
 import CabSelector from "@/_components/CabSelector";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import WhyChooseUs from "@/_components/WhyChooseUs";
 import Testimonials from "@/app/components/Home/Testimonials";
 import {
@@ -19,8 +21,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function InnovaCrystaTaxiPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function InnovaCrystaTaxiPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
   const innovaFare = fares?.[0];
 
   return (
@@ -79,15 +81,12 @@ export default function InnovaCrystaTaxiPage({ data }: any) {
       <FamilyLongDistanceSpotlightTaxi />
       <HowToBook from={route.fromCity} to={route.toCity} />
 
-      <PopularRoutes
-        routes={popularRoutes || data.popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
-      <Testimonials />
+      {/* <Testimonials /> */}
       {/* 11. FAQs: Route-specific questions and answers */}
       <InnovaCrystaFaq from={route.fromCity} to={route.toCity} />
+
+      <RouteBottomSections data={data} />
+
       <WhyChooseUs />
 
       <section className="relative overflow-hidden bg-stone-800 px-4 py-12 sm:px-6 lg:py-12 border-b border-white ">
@@ -131,6 +130,7 @@ export default function InnovaCrystaTaxiPage({ data }: any) {
           </p>
         </div>
       </section>
+
     </>
   );
 }

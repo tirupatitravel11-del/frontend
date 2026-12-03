@@ -35,11 +35,11 @@ export default function PackageFilter() {
   };
 
   const handleSearch = () => {
-    console.log({
-      fromCity,
-      destination,
-      departureDate,
-    });
+    // console.log({
+    //   fromCity,
+    //   destination,
+    //   departureDate,
+    // });
   };
 
   return (

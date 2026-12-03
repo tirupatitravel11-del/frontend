@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { getExtraRouteFaqs, mergeRouteFaqs } from "@/app/lib/route-faq-helper";
 
 interface SixteenFaqProps {
   from?: string;
@@ -28,44 +29,53 @@ export default function SixteenSeaterTempoFaq({
     ? `The 16 seater Tempo Traveller fare in ${city} starts from competitive per-km rates for outstation or fixed packages for local tours. Tolls, parking, and state taxes are charged at actuals.`
     : `The 16 seater Tempo Traveller fare starts from competitive per-km rates for outstation or fixed packages for local tours. Tolls, parking, and state taxes are charged at actuals.`;
 
-  const FAQS = [
-    {
-      question: costQuestion,
-      answer: costAnswer,
-    },
-  {
-    question: `How many passengers can travel in a 16 seater Tempo Traveller from ${from} to ${to}?`,
-    answer: `A 16 seater Tempo Traveller is designed for up to 16 passengers and is suitable for family groups, corporate teams, wedding groups and tours travelling from ${from} to ${to}.`,
-  },
-  {
-    question: `Is the 16 seater Tempo Traveller air conditioned for travel from ${from} to ${to}?`,
-    answer: `Yes. AC 16 seater Tempo Travellers are available for comfortable group travel from ${from} to ${to}. Exact vehicle features can vary depending on the vehicle assigned.`,
-  },
-  {
-    question: `Can I book a 16 seater Tempo Traveller for one-way travel from ${from} to ${to}?`,
-    answer: `Yes. You can book a private 16 seater Tempo Traveller for a one-way journey from ${from} to ${to}, subject to availability.`,
-  },
-  {
-    question: `Is a 16 seater Tempo Traveller good for family trips from ${from} to ${to}?`,
-    answer: `Yes. It is a convenient option for large families travelling from ${from} to ${to} because everyone can travel together in one private vehicle.`,
-  },
-  {
-    question: `Can I book a 16 seater Tempo Traveller from ${from} to ${to} Airport?`,
-    answer: `Yes. You can book a 16 seater Tempo Traveller for group airport transfers from ${from} to ${to} Airport, subject to vehicle availability and trip requirements.`,
-  },
-  {
-    question: `Can I use the 16 seater Tempo Traveller for outstation trips from ${from} to ${to}?`,
-    answer: `Yes. A 16 seater Tempo Traveller is suitable for outstation group travel from ${from} to ${to} and other destinations such as Agra, Jaipur, Haridwar and Rishikesh.`,
-  },
-  {
-    question: `Does the 16 seater Tempo Traveller have luggage space for travel from ${from} to ${to}?`,
-    answer: `Yes. The vehicle provides luggage space for passengers travelling from ${from} to ${to}, although the exact luggage capacity depends on the specific vehicle configuration and the amount of passenger luggage.`,
-  },
-  {
-    question: `Is the 16 seater Tempo Traveller fare from ${from} to ${to} charged per person?`,
-    answer: `The booking is generally charged for the complete private vehicle rather than per passenger. Final pricing for travel from ${from} to ${to} depends on the route and trip requirements.`,
-  },
-];
+  const FAQS = mergeRouteFaqs(
+    [
+      {
+        question: costQuestion,
+        answer: costAnswer,
+      },
+      {
+        question: `How many passengers can travel in a 16 seater Tempo Traveller from ${from} to ${to}?`,
+        answer: `A 16 seater Tempo Traveller is designed for up to 16 passengers and is suitable for family groups, corporate teams, wedding groups and tours travelling from ${from} to ${to}.`,
+      },
+      {
+        question: `Is the 16 seater Tempo Traveller air conditioned for travel from ${from} to ${to}?`,
+        answer: `Yes. AC 16 seater Tempo Travellers are available for comfortable group travel from ${from} to ${to}. Exact vehicle features can vary depending on the vehicle assigned.`,
+      },
+      {
+        question: `Can I book a 16 seater Tempo Traveller for one-way travel from ${from} to ${to}?`,
+        answer: `Yes. You can book a private 16 seater Tempo Traveller for a one-way journey from ${from} to ${to}, subject to availability.`,
+      },
+      {
+        question: `Is a 16 seater Tempo Traveller good for family trips from ${from} to ${to}?`,
+        answer: `Yes. It is a convenient option for large families travelling from ${from} to ${to} because everyone can travel together in one private vehicle.`,
+      },
+      {
+        question: `Can I book a 16 seater Tempo Traveller from ${from} to ${to} Airport?`,
+        answer: `Yes. You can book a 16 seater Tempo Traveller for group airport transfers from ${from} to ${to} Airport, subject to vehicle availability and trip requirements.`,
+      },
+      {
+        question: `Can I use the 16 seater Tempo Traveller for outstation trips from ${from} to ${to}?`,
+        answer: `Yes. A 16 seater Tempo Traveller is suitable for outstation group travel from ${from} to ${to} and other destinations such as Agra, Jaipur, Haridwar and Rishikesh.`,
+      },
+      {
+        question: `Does the 16 seater Tempo Traveller have luggage space for travel from ${from} to ${to}?`,
+        answer: `Yes. The vehicle provides luggage space for passengers travelling from ${from} to ${to}, although the exact luggage capacity depends on the specific vehicle configuration and the amount of passenger luggage.`,
+      },
+      {
+        question: `Is the 16 seater Tempo Traveller fare from ${from} to ${to} charged per person?`,
+        answer: `The booking is generally charged for the complete private vehicle rather than per passenger. Final pricing for travel from ${from} to ${to} depends on the route and trip requirements.`,
+      },
+    ],
+    getExtraRouteFaqs({
+      serviceLabel: "16 Seater Tempo Traveller",
+      from,
+      to,
+      city,
+    }),
+    10,
+  );
 
   const faqSchema = {
     "@context": "https://schema.org",

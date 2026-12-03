@@ -7,46 +7,99 @@ import { useParams } from "next/navigation";
 import HotelResults from "@/app/components/Hotels/HotelResults";
 import HotelFiltersLeft from "@/app/components/Hotels/HotelFiltersLeft";
 import axios from "axios";
-import { hotels } from "@/app/constants/hotelsdetails";
+import { hotels as curatedCityHotels } from "@/app/constants/hotelsdetails";
+import { featuredHotels, moreHotels } from "@/app/constants/hotels";
 
+function getFallbackCityHotels(slug: string) {
+  const fromDetails = curatedCityHotels
+    .filter((h) => h.city === slug)
+    .map((h) => ({
+      _id: `curated-${h.id}`,
+      name: h.name,
+      slug: h.slug,
+      city: h.city,
+      address: h.location,
+      amenities: h.amenities,
+      starRating: h.rating,
+      priceFrom: h.price,
+      priceTo: h.oldPrice,
+      description: h.description,
+      images: [h.image],
+      cab_page_id: { slug: h.city },
+    }));
 
+  const fromMore = [...moreHotels, ...featuredHotels]
+    .filter((h) => h.city === slug)
+    .filter((h) => !fromDetails.some((d) => d.slug === h.slug))
+    .map((h) => ({
+      _id: `static-${h.id}`,
+      name: h.name,
+      slug: h.slug,
+      city: h.city,
+      address: h.location,
+      amenities: "amenities" in h ? h.amenities : ["Free WiFi", "Breakfast Included"],
+      starRating: h.rating,
+      priceFrom: h.price,
+      priceTo: h.price,
+      description: `${h.name} offers a comfortable stay in ${h.location}.`,
+      images: [h.image],
+      cab_page_id: { slug: h.city },
+    }));
 
-type PageProps = {
-  params: Promise<{
-    slug: string;
-  }>;
-};
+  return [...fromDetails, ...fromMore];
+}
 
 async function getData(slug: string) {
-  try {
-  
+  const fallback = getFallbackCityHotels(slug);
 
+  try {
     const response = await axios.get(
       `${process.env.apiUrl}/api/hotel/${slug}`,
       {
         withCredentials: true,
+        validateStatus: (status) =>
+          (status >= 200 && status < 300) || status === 404,
       },
     );
 
-  
-
-    return response.data.hotels || [];
-  } catch (error) {
-    console.error("GET PAGE API ERROR:", error);
-
-    if (axios.isAxiosError(error)) {
-      console.error("Status:", error.response?.status);
-      console.error("Response:", error.response?.data);
+    if (response.status === 404 || !Array.isArray(response.data?.hotels)) {
+      return fallback;
     }
 
-    return [];
+    const crmHotels = response.data.hotels;
+    const crmSlugs = new Set(
+      crmHotels.map((h: { slug?: string }) => String(h.slug || "").toLowerCase()),
+    );
+    const mergedFallback = fallback.filter(
+      (h) => !crmSlugs.has(h.slug.toLowerCase()),
+    );
+
+    return [...crmHotels, ...mergedFallback];
+  } catch (error) {
+    console.warn("Hotel city lookup fallback used:", error);
+    return fallback;
   }
+}
+
+interface CityHotelItem {
+  _id: string;
+  name: string;
+  slug: string;
+  city: string;
+  address: string;
+  amenities: string[];
+  starRating: number;
+  priceFrom: number;
+  priceTo: number;
+  description?: string;
+  images?: string[];
+  cab_page_id?: { slug?: string } | null;
 }
 
 export default function HotelCityPage() {
   const params = useParams();
   const slug = String(params?.slug || "").toLowerCase();
-  const [hotels, setHotels] = useState<any[]>([]);
+  const [hotels, setHotels] = useState<CityHotelItem[]>([]);
   // Convert "mumbai" → "Mumbai"
   const city = slug.charAt(0).toUpperCase() + slug.slice(1);
 

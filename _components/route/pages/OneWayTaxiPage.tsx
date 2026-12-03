@@ -4,7 +4,9 @@ import OneWayAdvantage from "@/_components/oneway/OneWayAdvantage";
 import OneWayFareTable from "@/_components/oneway/OneWayFareTable";
 import OneWayHero from "@/_components/oneway/OneWayHero";
 import FareDetails from "@/_components/FareDetails";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import TaxiFaq from "@/_components/TaxiFaq";
 import WhyChooseUs from "@/_components/WhyChooseUs";
 import Testimonials from "@/app/components/Home/Testimonials";
@@ -19,8 +21,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function OneWayTaxiPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function OneWayTaxiPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
   const heroFare = fares?.[0];
 
   return (
@@ -70,8 +72,7 @@ export default function OneWayTaxiPage({ data }: any) {
       {/* 10. Nearby Pickup Areas: Relevant pickup localities */}
       <RouteNearbyPickupAreasSection route={route} />
 
-      {/* 11. FAQs: Route-specific questions and answers */}
-      <TaxiFaq from={route.fromCity} to={route.toCity} />
+      
 
       {/* 12. Booking Information: Cancellation, waiting, luggage, booking process */}
       <RouteBookingInfoSection route={route} />
@@ -81,13 +82,14 @@ export default function OneWayTaxiPage({ data }: any) {
         oneWayFare={heroFare?.oneWayPrice || 1599}
         roundTripFare={heroFare?.roundTripPrice || 2699}
       />
-      <PopularRoutes
-        routes={popularRoutes || data.popularRoutes}
-        from={route.fromCity}
-        to={route.toCity}
-        pagetype={page.pageType}
-      />
-      <Testimonials />
+
+      {/* <Testimonials /> */}
+
+      {/* 11. FAQs: Route-specific questions and answers */}
+      <TaxiFaq from={route.fromCity} to={route.toCity} />
+      
+      <RouteBottomSections data={data} />
+
       <HowToBook from={route.fromCity} to={route.toCity} />
       <WhyChooseUs />
 
@@ -125,6 +127,7 @@ export default function OneWayTaxiPage({ data }: any) {
           </div>
         </div>
       </section>
+
     </>
   );
 }

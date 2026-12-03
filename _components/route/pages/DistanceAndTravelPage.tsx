@@ -2,7 +2,9 @@ import DistanceTravelTime from "@/_components/distanceAndTime/DistanceTravelTime
 import FareDetails from "@/_components/FareDetails";
 import CabSelector from "@/_components/CabSelector";
 import HowToBook from "@/_components/Howtobook";
-import PopularRoutes from "@/_components/PopularRoutes";
+import RouteBottomSections, {
+  type RoutePageData,
+} from "@/_components/route/RouteBottomSections";
 import TaxiFaq from "@/_components/TaxiFaq";
 import WhyChooseUs from "@/_components/WhyChooseUs";
 import Testimonials from "@/app/components/Home/Testimonials";
@@ -17,8 +19,8 @@ import {
   RouteBookingInfoSection,
 } from "@/_components/route/RouteFormatSections";
 
-export default function DistanceAndTravelPage({ data }: any) {
-  const { route, page, vehicles, fares, popularRoutes } = data;
+export default function DistanceAndTravelPage({ data }: { data: RoutePageData }) {
+  const { route, page, vehicles, fares } = data;
 
   return (
     <>
@@ -71,22 +73,19 @@ export default function DistanceAndTravelPage({ data }: any) {
       {/* 10. Nearby Pickup Areas: Relevant pickup localities */}
       <RouteNearbyPickupAreasSection route={route} />
 
-      {/* 11. FAQs: Route-specific questions and answers */}
-      <TaxiFaq from={route.fromCity} to={route.toCity} />
+    
 
       {/* 12. Booking Information: Cancellation, waiting, luggage, booking process */}
       <RouteBookingInfoSection route={route} />
 
       {/* Supporting Sections */}
-      {popularRoutes && popularRoutes.length > 0 && (
-        <PopularRoutes
-          routes={popularRoutes}
-          from={route.fromCity}
-          to={route.toCity}
-          pagetype={page?.pageType || "distance-and-travel-time"}
-        />
-      )}
-      <Testimonials />
+      {/* <Testimonials /> */}
+
+        {/* 11. FAQs: Route-specific questions and answers */}
+      <TaxiFaq from={route.fromCity} to={route.toCity} />
+      
+      <RouteBottomSections data={data} />
+
       <HowToBook from={route.fromCity} to={route.toCity} />
       <WhyChooseUs />
 
@@ -124,6 +123,7 @@ export default function DistanceAndTravelPage({ data }: any) {
           </div>
         </div>
       </section>
+
     </>
   );
 }

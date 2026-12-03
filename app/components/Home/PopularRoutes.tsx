@@ -29,7 +29,7 @@ export default function PopularRoutes() {
             </span>
 
             <h2 className="mt-3 text-3xl font-bold text-stone-900 md:text-5xl">
-              Popular Cab Routes
+              Top Cab Routes
             </h2>
 
             <p className="mt-5 max-w-3xl text-base text-gray-600 md:text-lg">

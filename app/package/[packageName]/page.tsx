@@ -1,6 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 
 import { featuredPackages } from "@/app/constants/featuredPackages";
+import { popularPackages } from "@/app/constants/packages";
 
 type Props = {
   params: Promise<{
@@ -10,13 +11,18 @@ type Props = {
 
 export default async function PackageEntryPage({ params }: Props) {
   const { packageName } = await params;
-  const packageData = featuredPackages.find(
+  const featured = featuredPackages.find(
     (item) => item.packageSlug === packageName,
   );
 
-  if (!packageData) {
-    notFound();
+  if (featured) {
+    redirect(`/packages/${featured.citySlug}/${featured.packageSlug}`);
   }
 
-  redirect(`/packages/${packageData.citySlug}/${packageData.packageSlug}`);
+  const popular = popularPackages.find((item) => item.slug === packageName);
+  if (popular) {
+    redirect(`/packages/${popular.slug}`);
+  }
+
+  notFound();
 }

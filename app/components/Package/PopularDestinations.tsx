@@ -1,109 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { MapPin } from "lucide-react";
+import { CalendarDays, Clock, MapPin } from "lucide-react";
 
-const destinations = [
-  {
-    id: 1,
-    name: "Goa",
-    slug: "goa",
-    description: "Beach Holidays • Water Sports • Nightlife",
-    icon: MapPin,
-  },
-  {
-    id: 2,
-    name: "Kashmir",
-    slug: "kashmir",
-    description: "Snow Mountains • Houseboats • Valleys",
-    icon: MapPin,
-  },
-  {
-    id: 3,
-    name: "Kerala",
-    slug: "kerala",
-    description: "Backwaters • Tea Gardens • Nature",
-    icon: MapPin,
-  },
-  {
-    id: 4,
-    name: "Rajasthan",
-    slug: "rajasthan",
-    description: "Palaces • Desert Safari • Heritage",
-    icon: MapPin,
-  },
-  {
-    id: 5,
-    name: "Himachal Pradesh",
-    slug: "himachal",
-    description: "Shimla • Manali • Adventure",
-    icon: MapPin,
-  },
-  {
-    id: 6,
-    name: "Ladakh",
-    slug: "ladakh",
-    description: "Road Trips • Pangong Lake • Mountains",
-    icon: MapPin,
-  },
-
-  {
-    id: 8,
-    name: "North East",
-    slug: "north-east",
-    description: "Shillong • Gangtok • Waterfalls",
-    icon: MapPin,
-  },
-  {
-    id: 9,
-    name: "Uttarakhand",
-    slug: "uttarakhand",
-    description: "Rishikesh • Mussoorie • Char Dham",
-    icon: MapPin,
-  },
-  {
-    id: 10,
-    name: "Tamil Nadu",
-    slug: "tamil-nadu",
-    description: "Temple Tours • Ooty • Heritage",
-    icon: MapPin,
-  },
-  {
-    id: 11,
-    name: "Gujarat",
-    slug: "gujarat",
-    description: "Rann of Kutch • Gir Safari • Somnath",
-    icon: MapPin,
-  },
-  {
-    id: 12,
-    name: "Sikkim",
-    slug: "sikkim",
-    description: "Gangtok • Monasteries • Nature",
-    icon: MapPin,
-  },
-  {
-    id: 13,
-    name: "Odisha",
-    slug: "odisha",
-    description: "Puri • Konark • Chilika Lake",
-    icon: MapPin,
-  },
-  {
-    id: 14,
-    name: "Punjab",
-    slug: "punjab",
-    description: "Golden Temple • Wagah Border",
-    icon: MapPin,
-  },
-  {
-    id: 15,
-    name: "Madhya Pradesh",
-    slug: "madhya-pradesh",
-    description: "Wildlife • Khajuraho • Heritage",
-    icon: MapPin,
-  },
-];
+import { destinationDetails } from "@/app/constants/packageDestinations";
 
 export default function PopularDestinations() {
   return (
@@ -116,37 +16,83 @@ export default function PopularDestinations() {
           </span>
 
           <h2 className="mt-3 text-3xl font-bold text-stone-900 md:text-5xl">
-            Popular Cities
+            Popular Cities &amp; Destinations
           </h2>
+
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-stone-600">
+            Click any destination below to view curated tour packages,
+            itineraries, starting prices, and best travel seasons.
+          </p>
         </div>
 
         {/* Grid */}
-        <div className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-          {destinations.map((destination) => (
+        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {destinationDetails.map((destination) => (
             <Link
               key={destination.id}
               href={`/packages/${destination.slug}`}
-              className="group flex items-start gap-4 rounded-xl p-4 transition-all duration-300 hover:bg-stone-50"
+              className="group flex h-full flex-col justify-between rounded-2xl border border-stone-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold hover:shadow-lg"
             >
-              {/* Icon */}
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-stone-200 bg-stone-50 shadow-sm transition-all duration-300 group-hover:border-gold group-hover:bg-gold/10">
-                <destination.icon
-                  size={30}
-                  className="text-stone-600 transition-all duration-300 group-hover:scale-110 group-hover:text-gold"
-                />
-              </div>
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-stone-200 bg-stone-50 shadow-sm transition-all duration-300 group-hover:border-gold group-hover:bg-gold/10">
+                      <MapPin
+                        size={22}
+                        className="text-stone-600 transition-all duration-300 group-hover:scale-110 group-hover:text-gold"
+                      />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-stone-900 transition-colors group-hover:text-gold">
+                        {destination.name}
+                      </h3>
+                      <p className="text-xs font-medium text-stone-500">
+                        {destination.tripType}
+                      </p>
+                    </div>
+                  </div>
 
-              {/* Content */}
-              <div className="flex-1">
-                <h3 className="text-lg font-semibold text-stone-900 transition-colors group-hover:text-gold">
-                  {destination.name}
-                </h3>
+                  <span className="shrink-0 rounded-full bg-gold/10 px-3 py-1 text-xs font-bold text-gold">
+                    {destination.packageCount}
+                  </span>
+                </div>
 
-                <p className="mt-2 text-sm leading-7 text-stone-600">
+                <p className="mt-4 text-sm leading-6 text-stone-600">
                   {destination.description}
                 </p>
 
-                <span className="mt-3 inline-block text-sm font-semibold text-gold">
+                {/* Related Details: Duration, Best Season, Highlights */}
+                <div className="mt-4 flex flex-wrap gap-3 text-xs text-stone-600">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-stone-100 px-2.5 py-1 font-medium">
+                    <Clock className="h-3.5 w-3.5 text-gold" />
+                    {destination.idealDuration}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-stone-100 px-2.5 py-1 font-medium">
+                    <CalendarDays className="h-3.5 w-3.5 text-gold" />
+                    Best: {destination.bestTime}
+                  </span>
+                </div>
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {destination.highlights.slice(0, 3).map((spot) => (
+                    <span
+                      key={spot}
+                      className="rounded-full border border-stone-200 bg-slate-50 px-2.5 py-0.5 text-[11px] font-medium text-stone-600"
+                    >
+                      {spot}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-stone-100 pt-4">
+                <span className="text-xs font-medium text-stone-500">
+                  From{" "}
+                  <strong className="text-sm font-bold text-stone-900">
+                    {destination.startingPrice}
+                  </strong>
+                </span>
+                <span className="text-sm font-semibold text-gold transition-transform group-hover:translate-x-0.5">
                   Explore Packages →
                 </span>
               </div>

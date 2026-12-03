@@ -5,52 +5,93 @@ import { ChevronDown } from "lucide-react";
 
 const faqs = [
   {
-    question: "What types of holiday packages do you offer?",
+    question: "What types of holiday and tour packages do you offer?",
     answer:
-      "Tirupati Travels offers holiday packages for family vacations, honeymoon trips, group tours, sightseeing, spiritual journeys, and leisure travel across popular destinations in India.",
+      "Tirupati Travels offers customizable holiday packages for family vacations, honeymoon trips, group tours, corporate offsites, cultural sightseeing, adventure holidays, and spiritual pilgrimage journeys across India.",
   },
   {
-    question: "Which destinations can I visit with your tour packages?",
+    question: "Which destinations can I visit with your India tour packages?",
     answer:
-      "You can explore popular destinations across India, including Kashmir, Rajasthan, Kerala, Goa, Himachal Pradesh, Uttarakhand, North East India, Tamil Nadu, Sikkim, Gujarat, Odisha, Madhya Pradesh, Punjab, and Ladakh.",
+      "You can explore top destinations across India including Kashmir, Ladakh, Himachal Pradesh, Uttarakhand, Rajasthan, Goa, Kerala, Sikkim, North East India, Tamil Nadu, Gujarat, Odisha, Madhya Pradesh, and Punjab.",
   },
   {
-    question: "Can I customize a holiday package?",
+    question: "Can I customize a holiday package itinerary, hotel category, and duration?",
     answer:
-      "Yes. You can share your destination, travel dates, number of travellers, and preferred travel requirements with our team. We can then assist you with a suitable travel plan.",
+      "Yes. Every package can be tailored to your preferred travel dates, trip duration, hotel category (3-star, 4-star, 5-star, or heritage stays), meal plans, and sightseeing priorities.",
   },
   {
-    question: "What is generally included in a holiday package?",
+    question: "What is generally included and excluded in a tour package?",
     answer:
-      "Package inclusions depend on the selected tour. Depending on the package, inclusions may cover accommodation, sightseeing, transportation, meals, or other travel services mentioned in the package details.",
+      "Packages typically include hotel accommodation, daily breakfast (and dinner where specified), private cab transfers, local sightseeing, fuel, tolls, and driver allowance. Airfare/train tickets, monument entry fees, and personal expenses are usually excluded unless added on request.",
   },
   {
-    question: "Can I book a package for a family or group?",
+    question: "Do your tour packages include private cab transfers and sightseeing?",
     answer:
-      "Yes. Holiday packages can be planned for families, couples, friends, and groups. Share your group size and travel requirements to find a suitable package.",
+      "Yes. Most packages include a dedicated AC vehicle with an experienced local or hill driver for airport/railway pickups, intercity transfers, and daily sightseeing as per your itinerary.",
   },
   {
-    question: "How can I enquire about a holiday package?",
+    question: "Can I book a tour package for a large family, friends, or corporate group?",
     answer:
-      "You can contact Tirupati Travels by WhatsApp or phone. Share your destination, preferred travel dates, number of travellers, and package requirements, and our team will assist you.",
+      "Yes. We arrange group packages with coordinated hotel room blocks and spacious group vehicles. Share your total passenger count and departure city for a customized group quote.",
   },
   {
-    question: "Can I book transportation along with my holiday package?",
+    question: "What vehicle options are available along with tour packages?",
     answer:
-      "Yes. Depending on your destination and travel requirements, you can enquire about cab, Tempo Traveller, Urbania, and other transportation options along with your trip.",
+      "Depending on your group size and terrain, you can choose Sedans (Dzire/Etios), SUVs (Ertiga/Innova Crysta), 12-to-24 seater Tempo Travellers, or luxury Force Urbania vans.",
   },
   {
-    question: "How early should I book my holiday package?",
+    question: "Do you offer honeymoon and couple-special tour packages?",
     answer:
-      "It is generally helpful to enquire in advance, especially for peak travel periods. Availability of hotels, vehicles, and other services can depend on your travel dates.",
+      "Yes. We curate romantic packages for Kashmir, Kerala backwaters, Goa beaches, Shimla-Manali, and Udaipur featuring scenic stays, private sightseeing cabs, and optional candlelit or houseboat experiences.",
+  },
+  {
+    question: "Do you provide spiritual and pilgrimage tour packages?",
+    answer:
+      "Yes. We offer thoughtfully paced pilgrimage packages covering Varanasi, Ayodhya, Prayagraj, Char Dham, Tirupati, and temple circuits with convenient near-temple stays and senior-friendly transport.",
+  },
+  {
+    question: "How early should I book my holiday package for peak travel seasons?",
+    answer:
+      "For peak seasons such as summer vacations (April–June), winter snow months, long weekends, and festival holidays, booking 3 to 6 weeks in advance helps secure better hotel availability and rates.",
+  },
+  {
+    question: "What is the booking, modification, and cancellation process for tour packages?",
+    answer:
+      "Once your itinerary and quote are finalized, you confirm with a booking advance and receive written itinerary details. Date modifications and cancellations follow the hotel and transport partner terms shared clearly before confirmation.",
+  },
+  {
+    question: "How can I enquire or get an instant quote for a tour package?",
+    answer:
+      "You can contact Tirupati Travels on WhatsApp or call +91 8726124680 with your destination, preferred dates, pickup city, and traveler count to receive a personalized tour itinerary and quote.",
   },
 ];
 
 export default function PackageFAQ() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
-    <section className="bg-srone-50 px-4 py-12 sm:px-6 lg:py-12">
+    <section className="bg-stone-50 px-4 py-12 sm:px-6 lg:py-12" id="faq">
+      {/* FAQ Schema Markup for Google SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
+        }}
+      />
+
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="mx-auto mb-12 max-w-7xl text-center">

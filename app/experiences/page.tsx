@@ -6,6 +6,7 @@ import WhyBookWithUs from "../components/Cab/Cabhub/WhyTrustUs";
 import HowToBook from "@/_components/Howtobook";
 import WhyOurExperiences from "@/_components/NavbarComponents/WhyOurExperiences";
 import Testimonials from "../components/Home/Testimonials";
+import ExperienceMoreDetails from "@/_components/experience/ExperienceMoreDetails";
 import FAQ from "@/_components/experience/FAQ";
 
 export default function ExperiencesPage() {
@@ -47,6 +48,7 @@ export default function ExperiencesPage() {
     
    
       <WhyOurExperiences />
+      <ExperienceMoreDetails />
       <Testimonials />
 
       <FAQ />

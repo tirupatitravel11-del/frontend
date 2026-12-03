@@ -10,54 +10,64 @@ type FAQItem = {
 
 const faqs: FAQItem[] = [
   {
-    question: "What travel services does Tirupati Travels provide?",
+    question: "What types of travel experiences does Tirupati Travels offer?",
     answer:
-      "Tirupati Travels provides cab and taxi booking, Tempo Traveller and Urbania rentals, hotel booking, sightseeing, and tour packages for local and outstation travel.",
+      "Tirupati Travels curates spiritual and temple darshan tours, heritage city walks, adventure activities, boat and backwater cruises, culinary and street-food trails, wildlife safaris, photography walks, and wellness retreats across India.",
   },
   {
-    question: "How can I book a cab with Tirupati Travels?",
+    question: "How can I book an experience or guided tour?",
     answer:
-      "You can contact Tirupati Travels by phone or WhatsApp with your pickup location, destination, travel date, pickup time, and preferred vehicle. Our team can then assist you with availability and booking details.",
+      "You can enquire or reserve an experience by calling +91 8726124680 or messaging us on WhatsApp with your destination, preferred date, number of travelers, and activity interests. Our team confirms availability, timings, and pricing promptly.",
   },
   {
-    question: "What types of vehicles are available?",
+    question: "Are private experiences available, or only group tours?",
     answer:
-      "Vehicle options include sedans, SUVs, Innova Crysta, Tempo Travellers, and Force Urbania. Vehicle availability may depend on the travel date, route, and group size.",
+      "Both private and small-group formats are available. Small-group experiences keep groups intimate (typically up to 12 guests), while private experiences let families, couples, or corporate groups enjoy dedicated guides and flexible schedules.",
   },
   {
-    question: "Do you provide one-way and round-trip cab services?",
+    question: "What is usually included in an experience booking?",
     answer:
-      "Yes. You can enquire about both one-way and round-trip cab services depending on your travel route and requirements.",
+      "Inclusions depend on the selected activity and are shared upfront before confirmation. Most experiences include a vetted local guide or instructor, planned sightseeing route, and optional doorstep pickup and drop by cab or Tempo Traveller.",
   },
   {
-    question: "Can I book a cab for airport pickup or drop?",
+    question: "Can I combine an experience with cab service, Tempo Traveller, or hotel booking?",
     answer:
-      "Yes. Airport pickup and drop services are available for supported locations. Share your airport, pickup or drop location, travel date, and time to enquire about availability.",
+      "Yes. You can seamlessly bundle any local experience with airport pickups, outstation cabs, 12-to-24 seater Tempo Travellers, Force Urbania rentals, and verified hotel stays through Tirupati Travels.",
   },
   {
-    question: "Do you provide Tempo Traveller and Urbania for group travel?",
+    question: "Are local guides and activity operators verified?",
     answer:
-      "Yes. Tempo Traveller and Urbania vehicles are suitable for family trips, group tours, pilgrimages, weddings, sightseeing, and outstation journeys.",
+      "Yes. All experiences are operated with experienced, vetted local guides, drivers, and certified activity partners who prioritize guest safety, regional expertise, and authentic hospitality.",
   },
   {
-    question: "Can I book a hotel through Tirupati Travels?",
+    question: "Can experiences be customized for families with children or senior citizens?",
     answer:
-      "Yes. You can enquire about hotel stays in popular destinations across India. Share your destination, travel dates, number of guests, and preferred stay requirements for booking assistance.",
+      "Yes. We tailor walking pace, vehicle access, rest breaks, and activity difficulty for families traveling with kids or senior citizens, especially for temple tours, heritage sightseeing, and leisure boat rides.",
   },
   {
-    question: "Do you offer tour packages?",
+    question: "What is the cancellation or rescheduling policy for experiences?",
     answer:
-      "Yes. Tirupati Travels offers tour packages covering popular destinations, sightseeing, spiritual journeys, family trips, and group travel.",
+      "Most standard curated experiences offer flexible cancellation or rescheduling up to 24 hours before the scheduled start time. Weather-dependent or special permit activities may carry specific partner terms shared at booking.",
   },
   {
-    question: "How is the cab fare calculated?",
+    question: "Which destinations in India are best for curated travel experiences?",
     answer:
-      "Cab fares can vary based on the vehicle, route, distance, journey type, travel date, and other applicable travel requirements. Contact us for the fare applicable to your trip.",
+      "Top destinations include Varanasi, Ayodhya, and Prayagraj for spiritual and boat experiences; Jaipur and Udaipur for royal heritage; Goa and Kerala for beaches and backwaters; and Kashmir, Himachal, and Ladakh for mountain adventures.",
   },
   {
-    question: "How can I contact Tirupati Travels for booking?",
+    question: "Do you arrange spiritual and temple visit experiences with local assistance?",
     answer:
-      "You can contact Tirupati Travels on WhatsApp or call 8726124680 to discuss your travel requirements and booking.",
+      "Yes. We organize guided temple circuits, evening Ganga Aarti visits, ghat boat rides, and comfortable cab transfers across major pilgrimage hubs in India.",
+  },
+  {
+    question: "How early should I book seasonal or adventure experiences?",
+    answer:
+      "During peak travel months, long weekends, and festival seasons, booking 1 to 2 weeks in advance is recommended to secure preferred time slots, guides, houseboats, or permits.",
+  },
+  {
+    question: "How is experience pricing calculated and how do I get a custom quote?",
+    answer:
+      "Pricing depends on the activity type, group size, duration, private vs. shared format, and whether cab transfers or monument tickets are included. Contact us on WhatsApp or call +91 8726124680 for an instant transparent quote.",
   },
 ];
 
@@ -68,8 +78,29 @@ export default function FAQ() {
     setOpenIndex((current) => (current === index ? null : index));
   };
 
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  };
+
   return (
-    <section className="bg-slate-100 px-4 py-12 sm:px-6 lg:py-12">
+    <section className="bg-slate-100 px-4 py-12 sm:px-6 lg:py-12" id="faq">
+      {/* FAQ Schema for Google SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(faqSchema),
+        }}
+      />
+
       <div className="mx-auto max-w-7xl">
         {/* Header */}
         <div className=" mb-8 max-w-7xl ">
@@ -77,13 +108,14 @@ export default function FAQ() {
             FAQs
           </p>
 
-          <h2 className="mt-3 text-7xl font-bold leading-tight text-stone-900 sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold leading-tight text-stone-900 sm:text-4xl">
             Frequently Asked Questions
           </h2>
 
           <p className="mt-4 text-base leading-7 text-stone-600 sm:text-lg">
-            Find answers to common questions about cab booking, hotels,
-            Tempo Travellers, Urbania, and tour packages.
+            Find answers to common questions about curated experiences, guided
+            tours, temple visits, inclusions, cancellations, and cab or hotel
+            combinations.
           </p>
         </div>
 
