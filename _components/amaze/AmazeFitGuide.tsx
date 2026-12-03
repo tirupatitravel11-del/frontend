@@ -44,7 +44,11 @@ const ALTERNATIVES = [
   },
 ];
 
-export default function AmazeFitGuide({fares}: any) {
+export default function AmazeFitGuide({
+  fares,
+  from = "your pickup city",
+  to = "your destination",
+}: any) {
   return (
     <section className="bg-stone-50 py-12 sm:py-12 border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -54,13 +58,13 @@ export default function AmazeFitGuide({fares}: any) {
           </p>
 
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
-            Is Honda Amaze the Right Choice for Your Trip?
+            Is Honda Amaze the Right Choice for {from} to {to}?
           </h2>
 
           <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
             Honda Amaze is a great choice when you want comfortable seating,
-            useful luggage space and a smooth sedan experience for Noida to
-            Delhi travel.
+            useful luggage space and a smooth sedan experience from {from} to{" "}
+            {to}.
           </p>
         </div>
 
@@ -104,9 +108,9 @@ export default function AmazeFitGuide({fares}: any) {
             </h3>
 
             <p className="mt-3 text-sm leading-6 text-white/90 sm:text-[15px]">
-              5 comfortable seats • generous boot space • powerful AC — a
-              practical combination of comfort and luggage space for Noida to
-              Delhi travel.
+              4 comfortable seats • generous boot space • powerful AC — a
+              practical combination of comfort and luggage space for {from} to{" "}
+              {to} travel.
             </p>
 
             <p className="mt-5 text-2xl font-bold sm:text-3xl">

@@ -47,7 +47,7 @@ export default function OneWayTaxiPage({ data }: { data: RoutePageData }) {
         title={page.h1}
         fares={fares}
       />
-      <OneWayFareTable from={route.fromCity} to={route.toCity} />
+      <OneWayFareTable from={route.fromCity} to={route.toCity} fares={fares} />
 
       {/* 5. Popular Destinations: Destination ke aas-paas ke locations */}
       <RoutePopularDestinationsSection route={route} />

@@ -14,7 +14,7 @@ const OUR_STEPS = [
   {
     title: "Cab Arrives at Your Doorstep",
     description:
-      "On-time pickup from your home, office or hotel in any Noida or Greater Noida sector.",
+      "On-time pickup from your home, railway station, airport, or hotel.",
   },
   {
     title: "Ride & Pay After the Trip",
@@ -31,8 +31,8 @@ interface FareProps {
 }
 
 const MMT_STEPS = [
-  "Open the MakeMyTrip app or website and go to the “Cabs” / “Outstation” section.",
-  "Enter Noida as your pickup and Delhi (or IGI Airport) as your drop location.",
+  "Open the Tirupati Travels booking page or MakeMyTrip / outstation cab portal and choose “Outstation Cabs”.",
+  "Enter your pickup city and drop destination (city, railway station, or airport) as per your itinerary.",
   "Select your travel date, time and cab type (Sedan, SUV, etc.).",
   "Compare fares, choose a cab and confirm by paying online in advance.",
 ];

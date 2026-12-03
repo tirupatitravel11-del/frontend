@@ -446,11 +446,17 @@ export default function AboutPage() {
           </h2>
 
           <p className="mt-6 text-base leading-relaxed text-slate-600 sm:leading-8">
-            At Tirupati Travel, we are committed to making your travel
+            At Tirupati Travels, we are committed to making your travel
             experience easier from planning to booking. Whether you need
             transportation, accommodation, a complete travel package or a
             unique travel experience, we aim to provide convenient options
             based on your requirements.
+          </p>
+
+          <p className="mt-4 text-base leading-relaxed text-slate-600">
+            Headquartered in Varanasi with a dedicated branch in Ayodhya Dham,
+            we operate a UP Transport &amp; All-India Tourist Permit authorized
+            commercial fleet with GST tax invoicing available on every trip.
           </p>
 
           <p className="mt-4 text-base leading-relaxed text-slate-600">

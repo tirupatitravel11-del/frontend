@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_CONFIG } from "../constants/siteConfig";
 
 export const metadata: Metadata = {
   title: "India Travel Experiences | Guided Tours & Activities | Tirupati Travels",
@@ -15,22 +16,31 @@ export const metadata: Metadata = {
     "curated trips India",
   ],
   alternates: {
-    canonical: "https://tirupatitravel.in/experiences",
+    canonical: `${SITE_CONFIG.siteUrl}/experiences`,
   },
   openGraph: {
     title: "India Travel Experiences | Guided Tours & Activities | Tirupati Travels",
     description:
       "Immerse yourself in authentic Indian travel experiences—spiritual tours, heritage walks, coastal adventures, and guided sightseeing curated by local experts.",
-    url: "https://tirupatitravel.in/experiences",
-    siteName: "Tirupati Travels",
+    url: `${SITE_CONFIG.siteUrl}/experiences`,
+    siteName: SITE_CONFIG.brandName,
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "/services_darshan.jpg",
+        width: 1200,
+        height: 630,
+        alt: "India Travel Experiences - Tirupati Travels",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "India Travel Experiences | Guided Tours & Activities | Tirupati Travels",
     description:
       "Explore handcrafted cultural, spiritual, culinary, and adventure travel experiences across India.",
+    images: ["/services_darshan.jpg"],
   },
   robots: {
     index: true,

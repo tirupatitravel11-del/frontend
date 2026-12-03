@@ -120,13 +120,7 @@ export default function PopularRoutes({
                     <p className="text-xs text-slate-500">Starting fare</p>
 
                     <p className="text-xl font-bold text-slate-900">
-                      ₹
-                      {(
-                        parseFloat(route?.distance?.split(" ")[0] || "0") *
-                        1.6 *
-                        10 +
-                        500
-                      ).toLocaleString("en-IN")}
+                      ₹{(route?.fare || 0).toLocaleString("en-IN")}
                     </p>
                   </div>
 

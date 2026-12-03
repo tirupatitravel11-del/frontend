@@ -50,15 +50,10 @@ export default function TaxiContactNumberPage({ page }: { page: SeoPageData }) {
         <div className="relative z-10 mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-12">
           <div className="grid w-full items-center gap-12 lg:grid-cols-2">
             <div className="max-w-3xl">
-              <div className="mt-2 flex items-center gap-5 text-sm text-gold">
-                <div>
-                  <span className="font-bold text-gold">★ 4.9/5</span>
-                  <span className="ml-2">Rating</span>
-                </div>
-                <div className="h-5 w-px bg-slate-300" />
-                <div>
-                  <span className="font-bold text-gold">24/7 Support Desk</span>
-                </div>
+              <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-gold">
+                <span className="font-semibold uppercase tracking-wider">24/7 Verified Chauffeurs</span>
+                <span className="text-slate-300">•</span>
+                <span className="font-semibold uppercase tracking-wider">Clean AC Fleet &amp; GST Billing</span>
               </div>
 
               <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-slate-900 sm:text-5xl md:text-6xl">

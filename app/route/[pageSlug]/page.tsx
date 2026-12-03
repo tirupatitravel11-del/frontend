@@ -111,23 +111,23 @@ export async function generateMetadata({
 
   const routeDescription =
     data.page.pageType === "taxi-contact-number"
-      ? `Call Tirupati Travel for ${fromCity} to ${toCity} taxi booking, instant fare quotes & 24/7 travel support. City-expert drivers, clean AC cabs.`
+      ? `Call Tirupati Travels for ${fromCity} to ${toCity} taxi booking, instant fare quotes & 24/7 travel support. Verified drivers, clean AC cabs.`
       : data.page.pageType === "taxi-fare"
         ? `Check ${fromCity} to ${toCity} taxi fare starting ${formattedPrice}. Compare verified cabs for local & outstation trips. Zero hidden charges.`
         : data.page.pageType === "one-way-taxi"
-          ? `Book verified one-way taxi from ${fromCity} to ${toCity} starting ${formattedPrice}. City-expert drivers, clean AC cabs & instant pickup.`
+          ? `Book verified one-way taxi from ${fromCity} to ${toCity} starting ${formattedPrice}. Verified drivers, clean AC cabs & instant pickup.`
           : data.page.pageType === "suv-taxi"
             ? `Book verified SUV taxi from ${fromCity} to ${toCity} starting ${formattedPrice}. Spacious family seating, extra luggage space & expert drivers.`
             : data.page.pageType === "sedan-taxi"
-              ? `Book verified sedan taxi from ${fromCity} to ${toCity} starting ${formattedPrice}. City-expert drivers, clean AC cars & smooth travel.`
+              ? `Book verified sedan taxi from ${fromCity} to ${toCity} starting ${formattedPrice}. Verified drivers, clean AC cars & smooth travel.`
               : data.page.pageType === "dzire-taxi"
-                ? `Hire verified Dzire taxi from ${fromCity} to ${toCity} for one-way & outstation travel. City-expert drivers, clean AC cars.`
+                ? `Hire verified Dzire taxi from ${fromCity} to ${toCity} for one-way & outstation travel. Verified drivers, clean AC cars.`
                 : data.page.pageType === "etios-taxi"
                   ? `Hire verified Toyota Etios taxi from ${fromCity} to ${toCity} for outstation travel & family trips. Expert drivers, spacious boot & AC comfort.`
                   : data.page.pageType === "amaze-taxi"
-                    ? `Hire verified Honda Amaze taxi from ${fromCity} to ${toCity} for one-way & round trips. City-expert drivers, clean AC sedans.`
+                    ? `Hire verified Honda Amaze taxi from ${fromCity} to ${toCity} for one-way & round trips. Verified drivers, clean AC sedans.`
                     : data.page.pageType === "ertiga-taxi"
-                      ? `Hire verified Ertiga taxi from ${fromCity} to ${toCity} for family trips & outstation travel. Experienced drivers, spacious 6-7 seater.`
+                      ? `Hire verified Ertiga taxi from ${fromCity} to ${toCity} for family trips & outstation travel. Experienced drivers, spacious 6-seater.`
                       : data.page.pageType === "innova-crysta-taxi"
                         ? `Hire verified Innova Crysta taxi from ${fromCity} to ${toCity} for premium outstation travel & family tours. Expert drivers, luxury SUV comfort.`
                         : data.page.pageType === "urbania-rental"

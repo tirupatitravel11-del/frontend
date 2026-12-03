@@ -5,8 +5,8 @@ const MAIN_IMAGE = "/Urbania.png";
 const INTERIOR_IMAGE_1 = "/images/urbania/interior-1.png";
 const INTERIOR_IMAGE_2 = "/images/urbania/interior-2.png";
 
-const WEBSITE = "www.urbaniarent.com";
-const EMAIL = "info@urbaniarent.com";
+const WEBSITE = "tirupatitravel.in";
+const EMAIL = "info@tirupatitravel.in";
 const formatCityName = (city?: string): string => {
   if (!city) return "";
   const cleaned = city.trim();

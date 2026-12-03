@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { SITE_CONFIG } from "@/app/constants/siteConfig";
 
-const SITE_URL = "https://tirupatitravel.in";
+const SITE_URL = SITE_CONFIG.siteUrl;
 
 type SeoMetadataInput = {
   primaryKeyword: string;
@@ -11,6 +12,7 @@ type SeoMetadataInput = {
   customTitle?: string;
   canonicalPath?: string;
   keywords?: string[];
+  ogImage?: string;
 };
 
 export function createSeoMetadata({
@@ -21,6 +23,7 @@ export function createSeoMetadata({
   customTitle,
   canonicalPath,
   keywords,
+  ogImage = SITE_CONFIG.defaultOgImage,
 }: SeoMetadataInput): Metadata {
   let title = customTitle;
 
@@ -57,21 +60,30 @@ export function createSeoMetadata({
           alternates: {
             canonical: canonicalUrl,
           },
-          openGraph: {
-            title,
-            description: `${description}`,
-            url: canonicalUrl,
-            siteName: "Tirupati Travels",
-            type: "website",
-            locale: "en_IN",
-          },
-          twitter: {
-            card: "summary_large_image",
-            title,
-            description: `${description}`,
-          },
         }
       : {}),
+    openGraph: {
+      title,
+      description: `${description}`,
+      ...(canonicalUrl ? { url: canonicalUrl } : {}),
+      siteName: SITE_CONFIG.brandName,
+      type: "website",
+      locale: "en_IN",
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: `${description}`,
+      images: [ogImage],
+    },
     robots: {
       index: true,
       follow: true,

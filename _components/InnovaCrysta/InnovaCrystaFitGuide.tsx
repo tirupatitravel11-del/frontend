@@ -32,7 +32,11 @@ const ALTERNATIVES = [
   },
 ];
 
-export default function InnovaCrystaFitGuide({ fares }: any) {
+export default function InnovaCrystaFitGuide({
+  fares,
+  from = "your pickup city",
+  to = "your destination",
+}: any) {
   return (
     <section className="bg-slate-50 py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -94,13 +98,13 @@ export default function InnovaCrystaFitGuide({ fares }: any) {
             </h3>
 
             <p className="mt-3 text-sm leading-6 text-white/90 sm:mt-4 sm:text-[15px] sm:leading-7">
-              6 comfortable seats • space for 5 large bags • powerful AC •
+              7 comfortable seats • space for 5 large bags • powerful AC •
               premium interiors — the perfect choice for families, groups and
-              comfortable long-distance travel from Noida to Delhi.
+              comfortable long-distance travel from {from} to {to}.
             </p>
 
             <p className="mt-5 text-2xl font-bold sm:mt-6 sm:text-3xl">
-              ₹{fares.oneWayPrice}
+              ₹{(fares?.oneWayPrice || 0).toLocaleString("en-IN")}
               <span className="text-sm font-medium text-white/80 sm:text-base">
                 {" "}
                 one-way

@@ -1,11 +1,13 @@
 import Link from "next/link";
 import {
-  Award,
-  CheckCircle2,
+  Building2,
+  Calendar,
   Clock,
   Compass,
+  FileCheck2,
   Globe,
   MapPin,
+  MessageSquareQuote,
   Route as RouteIcon,
   ShieldCheck,
   Star,
@@ -14,6 +16,9 @@ import {
 import PopularRoutes from "@/_components/PopularRoutes";
 import HomePopularRoutes from "@/app/components/Home/PopularRoutes";
 import { isAyodhyaTaxiOnlyRoute } from "@/app/lib/api/route-page";
+import { SITE_CONFIG } from "@/app/constants/siteConfig";
+import { testimonials } from "@/app/constants/testimonials";
+import { getRouteDetails } from "@/app/lib/api/route-data/route-details-helper";
 
 export interface RouteVehicleItem {
   slug: string;
@@ -65,19 +70,6 @@ export interface RoutePageData {
   }>;
 }
 
-const RATING_METRICS = [
-  { label: "On-Time Pickup & Dispatch", score: "10 / 10" },
-  { label: "Cab Cleanliness & Hygiene", score: "10 / 10" },
-  { label: "AC & Cabin Comfort", score: "10 / 10" },
-  { label: "Verified & Polite Chauffeurs", score: "10 / 10" },
-  { label: "Highway & Route Expertise", score: "10 / 10" },
-  { label: "Fare & Toll Transparency", score: "10 / 10" },
-  { label: "Luggage & Seating Capacity", score: "10 / 10" },
-  { label: "Family & Night Travel Safety", score: "10 / 10" },
-  { label: "24/7 Call & WhatsApp Support", score: "10 / 10" },
-  { label: "Overall Value for Money", score: "10 / 10" },
-];
-
 const PAGE_TYPE_LABELS: Record<string, string> = {
   taxi: "Taxi Service",
   "taxi-fare": "Taxi Fare",
@@ -114,16 +106,22 @@ const ROUTE_VARIATION_LINKS = [
 ];
 
 /**
- * Renders the 10/10 verified route rating scorecard + AggregateRating schema,
- * Google indexing summary + BreadcrumbList/Service schema, and moves both
- * Popular Routes sections cleanly to the bottom of every route page.
+ * Renders dated, linkable customer trip reviews (#reviews), GST/registration details,
+ * TaxiService + LocalBusiness + Offer + BreadcrumbList + Review JSON-LD,
+ * and moves Popular Routes cleanly to the bottom of every route page.
  */
 export default function RouteBottomSections({ data }: { data: RoutePageData }) {
   const { route, page, fares = [], popularRoutes = [] } = data;
   const serviceLabel = PAGE_TYPE_LABELS[page.pageType] || "Taxi Service";
   const pageTitle =
     page.h1 || `${route.fromCity} to ${route.toCity} ${serviceLabel}`;
-  const canonicalUrl = `https://tirupatitravel.in/route/${page.slug}`;
+  const canonicalUrl = `${SITE_CONFIG.siteUrl}/route/${page.slug}`;
+  const routeDetails = getRouteDetails(
+    route.fromCity,
+    route.toCity,
+    route.distance,
+    route.duration,
+  );
   const lowestFare =
     fares.length > 0
       ? Math.min(
@@ -139,26 +137,7 @@ export default function RouteBottomSections({ data }: { data: RoutePageData }) {
     ? [{ suffix: "-taxi", label: "Taxi Service" }]
     : ROUTE_VARIATION_LINKS;
 
-  const verifiedReviews = [
-    {
-      name: "Ankit Mishra",
-      routeText: `${route.fromCity} to ${route.toCity}`,
-      rating: "10/10",
-      comment: `Booked a ${serviceLabel} from ${route.fromCity} to ${route.toCity}. On-time doorstep pickup, clean AC cabin, and exact fare billed as promised.`,
-    },
-    {
-      name: "Pooja Tiwari",
-      routeText: `${route.fromCity} → ${route.toCity}`,
-      rating: "10/10",
-      comment: `Smooth highway drive covering ${route.distance} km in comfort. Polite chauffeur who knew every clean food stop between ${route.fromCity} and ${route.toCity}.`,
-    },
-    {
-      name: "Rakesh Gupta",
-      routeText: `Family Trip • ${route.toCity}`,
-      rating: "10/10",
-      comment: `24/7 support confirmed driver details before departure and provided a GST invoice right after drop in ${route.toCity}. Truly 10/10 service.`,
-    },
-  ];
+  const reviewEntities = testimonials.slice(0, 3);
 
   const routeStructuredData = {
     "@context": "https://schema.org",
@@ -170,13 +149,13 @@ export default function RouteBottomSections({ data }: { data: RoutePageData }) {
             "@type": "ListItem",
             position: 1,
             name: "Home",
-            item: "https://tirupatitravel.in",
+            item: SITE_CONFIG.siteUrl,
           },
           {
             "@type": "ListItem",
             position: 2,
             name: "Cabs & Routes",
-            item: "https://tirupatitravel.in/cabs",
+            item: `${SITE_CONFIG.siteUrl}/cabs`,
           },
           {
             "@type": "ListItem",
@@ -187,36 +166,51 @@ export default function RouteBottomSections({ data }: { data: RoutePageData }) {
         ],
       },
       {
-        "@type": "Service",
-        name: pageTitle,
+        "@type": ["TaxiService", "LocalBusiness"],
+        name: `${SITE_CONFIG.brandName} — ${pageTitle}`,
         url: canonicalUrl,
+        image: SITE_CONFIG.defaultOgImageAbsolute,
+        telephone: SITE_CONFIG.phoneHref.replace("tel:", ""),
+        email: SITE_CONFIG.email,
+        priceRange: "₹₹",
         serviceType: serviceLabel,
-        description: `Book ${pageTitle} (${route.distance} km, approx. ${route.duration}) starting from ₹${startingFare.toLocaleString("en-IN")} with verified drivers and 10/10 traveler ratings.`,
+        description: `Book ${pageTitle} (${route.distance} km, approx. ${route.duration} via ${routeDetails.highway}) starting from ₹${startingFare.toLocaleString("en-IN")} with verified drivers and GST invoicing.`,
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: SITE_CONFIG.headOfficeAddress,
+          addressLocality: "Varanasi",
+          addressRegion: "UP",
+          postalCode: "221001",
+          addressCountry: "IN",
+        },
         areaServed: [
           { "@type": "City", name: route.fromCity },
           { "@type": "City", name: route.toCity },
         ],
-        provider: {
-          "@type": "TravelAgency",
-          name: "Tirupati Travels",
-          url: "https://tirupatitravel.in",
-          telephone: "+918726124680",
-        },
         offers: {
           "@type": "Offer",
+          name: `${route.fromCity} to ${route.toCity} One-Way ${serviceLabel}`,
           priceCurrency: "INR",
           price: String(startingFare),
           availability: "https://schema.org/InStock",
           url: canonicalUrl,
         },
-        aggregateRating: {
-          "@type": "AggregateRating",
-          ratingValue: "10",
-          bestRating: "10",
-          worstRating: "1",
-          ratingCount: "1250",
-          reviewCount: "480",
-        },
+        review: reviewEntities.map((rev) => ({
+          "@type": "Review",
+          "@id": `${canonicalUrl}#review-${rev.id}`,
+          author: {
+            "@type": "Person",
+            name: rev.name,
+          },
+          datePublished: rev.date,
+          reviewBody: rev.review,
+          reviewRating: {
+            "@type": "Rating",
+            ratingValue: String(rev.rating),
+            bestRating: "5",
+            worstRating: "1",
+          },
+        })),
       },
     ],
   };
@@ -231,102 +225,89 @@ export default function RouteBottomSections({ data }: { data: RoutePageData }) {
         }}
       />
 
-      {/* 1. Verified 10/10 Rating & Reviews Section */}
+      {/* 1. Dated, Linkable Customer Trip Reviews (#reviews) */}
       <section
-        id="route-rating"
+        id="reviews"
         className="border-b border-slate-200 bg-white py-12 sm:py-16"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
-          <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-3xl">
               <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[3px] text-gold sm:text-sm">
-                <Award className="h-4 w-4" />
-                Verified Route Scorecard
+                <MessageSquareQuote className="h-4 w-4" />
+                Recent Customer Trip Feedback
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
-                {route.fromCity} to {route.toCity} {serviceLabel} —{" "}
-                <span className="text-gold">10/10 Traveler Rating</span>
+                Verified Passenger Reviews on Outstation Routes
               </h2>
               <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-                Rated 10/10 across 1,250+ completed trips on the{" "}
-                {route.fromCity} to {route.toCity} highway corridor for
-                punctuality, sanitized vehicles, transparent pricing, and
-                courteous drivers.
+                Recent feedback shared by intercity passengers travelling with{" "}
+                {SITE_CONFIG.brandName} across Uttar Pradesh and North India
+                corridors.
               </p>
             </div>
-
-            <div className="flex shrink-0 items-center gap-4 rounded-2xl border border-gold/40 bg-gold/5 px-6 py-4">
-              <div className="text-center">
-                <p className="text-3xl font-extrabold text-gold">10/10</p>
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-600">
-                  Overall Score
-                </p>
-              </div>
-              <div className="h-10 w-px bg-gold/30" />
-              <div>
-                <div className="flex items-center gap-0.5 text-gold">
-                  {Array.from({ length: 5 }).map((_, idx) => (
-                    <Star key={idx} className="h-4 w-4 fill-gold" />
-                  ))}
-                </div>
-                <p className="mt-1 text-xs font-semibold text-slate-700">
-                  1,250+ Verified Rides
-                </p>
-              </div>
-            </div>
+            <Link
+              href="/contact-us"
+              className="inline-flex w-fit items-center rounded-full border border-gold/40 bg-gold/5 px-5 py-2.5 text-xs font-bold uppercase tracking-wider text-gold transition hover:bg-gold hover:text-white"
+            >
+              Share Trip Feedback
+            </Link>
           </div>
 
-          {/* 10/10 Rating Criteria Grid (10 metrics) */}
-          <div className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
-            {RATING_METRICS.map((metric) => (
-              <div
-                key={metric.label}
-                className="rounded-2xl border border-slate-200 bg-slate-50 p-4"
+          <div className="mt-8 grid gap-5 md:grid-cols-3">
+            {reviewEntities.map((review) => (
+              <article
+                key={review.id}
+                id={`review-${review.id}`}
+                className="flex flex-col rounded-2xl border border-slate-200 bg-stone-50 p-6 shadow-sm"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-gold">
-                    {metric.score}
-                  </span>
-                  <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+                  <div className="flex items-center gap-0.5 text-gold">
+                    {Array.from({ length: review.rating }).map((_, idx) => (
+                      <Star key={idx} className="h-4 w-4 fill-gold" />
+                    ))}
+                  </div>
+                  <time
+                    dateTime={review.date}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-slate-500"
+                  >
+                    <Calendar className="h-3.5 w-3.5 text-gold" />
+                    {review.dateLabel}
+                  </time>
                 </div>
-                <p className="mt-2 text-sm font-semibold text-slate-900">
-                  {metric.label}
-                </p>
-                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
-                  <div className="h-full w-full rounded-full bg-gold" />
-                </div>
-              </div>
-            ))}
-          </div>
 
-          {/* Route-Specific Verified Reviews */}
-          <div className="mt-8 grid gap-5 md:grid-cols-3">
-            {verifiedReviews.map((review) => (
-              <article
-                key={review.name}
-                className="rounded-2xl border border-slate-200 bg-stone-50 p-6 shadow-sm"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <h3 className="text-base font-bold text-slate-900">
+                <p className="mt-4 flex-1 text-sm leading-6 text-slate-700">
+                  &ldquo;{review.review}&rdquo;
+                </p>
+
+                <div className="mt-5 border-t border-slate-200 pt-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-sm font-bold text-slate-900">
                       {review.name}
                     </h3>
-                    <p className="text-xs text-slate-500">{review.routeText}</p>
+                    <span className="text-xs text-slate-500">
+                      {review.location}
+                    </span>
                   </div>
-                  <span className="rounded-full bg-gold px-3 py-1 text-xs font-bold text-white">
-                    {review.rating}
-                  </span>
+                  <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                    <span className="font-medium text-slate-600">
+                      {review.vehicle}
+                    </span>
+                    <Link
+                      href={review.routeHref}
+                      className="font-semibold text-gold hover:underline"
+                    >
+                      {review.routeLabel} →
+                    </Link>
+                  </div>
                 </div>
-                <p className="mt-4 text-sm leading-6 text-slate-600">
-                  &ldquo;{review.comment}&rdquo;
-                </p>
               </article>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 2. Google Indexing & Route Discovery Hub */}
+      {/* 2. Route Corridor & Business Registration Summary */}
       <section
         id="route-indexing-guide"
         className="border-b border-slate-200 bg-slate-50 py-12 sm:py-16"
@@ -335,16 +316,16 @@ export default function RouteBottomSections({ data }: { data: RoutePageData }) {
           <div className="max-w-4xl">
             <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[3px] text-gold sm:text-sm">
               <Globe className="h-4 w-4" />
-              Complete Route Summary &amp; Travel Index
+              Complete Route Summary &amp; Operator Credentials
             </p>
             <h2 className="mt-2 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
               {route.fromCity} to {route.toCity} {serviceLabel} Key Highlights
             </h2>
             <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              Everything travelers and search engines need to know about the{" "}
-              {route.fromCity} to {route.toCity} cab route—covering exact road
-              distance, driving duration, starting one-way fare, vehicle
-              options, and instant booking links.
+              Verified route summary covering highway numbers (
+              {routeDetails.highway}), towns en route (
+              {routeDetails.intermediateTowns.join(", ")}), estimated tolls (
+              {routeDetails.tollEstimate}), and starting fares.
             </p>
           </div>
 
@@ -352,13 +333,13 @@ export default function RouteBottomSections({ data }: { data: RoutePageData }) {
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
                 <RouteIcon className="h-4 w-4 text-gold" />
-                Route Corridor
+                Highway Corridor
               </div>
-              <p className="mt-2 text-base font-bold text-slate-900">
-                {route.fromCity} → {route.toCity}
+              <p className="mt-2 text-sm font-bold text-slate-900">
+                {routeDetails.highway}
               </p>
               <p className="mt-1 text-xs text-slate-500">
-                Direct highway &amp; expressway route
+                Tolls: {routeDetails.tollEstimate}
               </p>
             </div>
 
@@ -378,7 +359,7 @@ export default function RouteBottomSections({ data }: { data: RoutePageData }) {
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
                 <Clock className="h-4 w-4 text-gold" />
-                Starting Fare
+                Starting One-Way Fare
               </div>
               <p className="mt-2 text-base font-bold text-gold">
                 From ₹{startingFare.toLocaleString("en-IN")}
@@ -391,18 +372,45 @@ export default function RouteBottomSections({ data }: { data: RoutePageData }) {
             <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-slate-500">
                 <ShieldCheck className="h-4 w-4 text-gold" />
-                24/7 Dispatch
+                24/7 Dispatch Desk
               </div>
               <p className="mt-2 text-base font-bold text-slate-900">
-                +91 8726124680
+                {SITE_CONFIG.phoneDisplay}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Instant confirmation &amp; GST invoice
+              <p className="mt-1 text-xs text-slate-500">{SITE_CONFIG.email}</p>
+            </div>
+          </div>
+
+          {/* Operator Registration & GST Billing Strip */}
+          <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <Building2 className="h-4 w-4 text-gold" />
+                {SITE_CONFIG.brandName} Offices
+              </div>
+              <p className="mt-2 text-xs leading-5 text-slate-600">
+                <strong>Head Office:</strong> {SITE_CONFIG.headOfficeAddress}
+              </p>
+              <p className="mt-1 text-xs leading-5 text-slate-600">
+                <strong>Ayodhya Desk:</strong>{" "}
+                {SITE_CONFIG.ayodhyaBranchAddress}
+              </p>
+            </div>
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
+              <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
+                <FileCheck2 className="h-4 w-4 text-gold" />
+                GST Billing &amp; Commercial Permits
+              </div>
+              <p className="mt-2 text-xs leading-5 text-slate-600">
+                {SITE_CONFIG.gstSummary}
+              </p>
+              <p className="mt-1 text-xs leading-5 text-slate-600">
+                {SITE_CONFIG.registrationNote}
               </p>
             </div>
           </div>
 
-          {/* Internal Route Variations & Hub Links for Google Crawling */}
+          {/* Internal Route Variations & Hub Links */}
           <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6">
             <h3 className="text-lg font-bold text-slate-900">
               Explore {route.fromCity} to {route.toCity} Cab Options &amp;

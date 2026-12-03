@@ -78,7 +78,7 @@ export default function AmazeTaxiPage({ data }: { data: RoutePageData }) {
       <RouteBookingInfoSection route={route} />
 
       {/* Supporting Sections */}
-      <AmazeFitGuide fares={amazeFare} />
+      <AmazeFitGuide fares={amazeFare} from={route.fromCity} to={route.toCity} />
       <HowToBook from={route.fromCity} to={route.toCity} />
 
       <WhyChooseUs />

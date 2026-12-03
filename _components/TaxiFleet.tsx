@@ -1,3 +1,7 @@
+import { SITE_CONFIG } from "@/app/constants/siteConfig";
+import { VEHICLES } from "@/app/lib/api/route-data/vehicles";
+import { calculateFare } from "@/app/lib/api/route-data/route-generator";
+
 type Cab = {
   name: string;
   example: string;
@@ -9,57 +13,53 @@ type Cab = {
   popular?: boolean;
 };
 
-const PHONE_NUMBER = "+918726124680";
-
-const cabs: Cab[] = [
-  {
-    name: "Hatchback",
-    example: "WagonR, Swift, i20",
-    seats: 4,
-    luggage: 2,
-    oneWay: 1299,
-    roundTrip: 2199,
-    emoji: "🚗",
-  },
-  {
-    name: "Sedan",
-    example: "Swift Dzire, Honda Amaze",
-    seats: 4,
-    luggage: 3,
-    oneWay: 1599,
-    roundTrip: 2699,
-    emoji: "🚘",
-    popular: true,
-  },
-  {
-    name: "SUV",
-    example: "Ertiga, Carens, Innova",
-    seats: 6,
-    luggage: 4,
-    oneWay: 2299,
-    roundTrip: 3899,
-    emoji: "🚙",
-  },
-  {
-    name: "Premium SUV",
-    example: "Innova Crysta",
-    seats: 7,
-    luggage: 5,
-    oneWay: 2999,
-    roundTrip: 4999,
-    emoji: "🚐",
-  },
-];
+type FareItem = {
+  vehicleId: string;
+  vehicleName: string;
+  oneWayPrice: number;
+  roundTripPrice: number;
+};
 
 interface TaxiFleetProps {
   title?: string;
   subtitle?: string;
+  from?: string;
+  to?: string;
+  fares?: FareItem[];
 }
 
+const FLEET_CONFIG = [
+  { slug: "dzire", name: "Sedan", example: "Swift Dzire, Honda Amaze", emoji: "🚘", popular: true },
+  { slug: "etios", name: "Comfort Sedan", example: "Toyota Etios", emoji: "🚗" },
+  { slug: "ertiga", name: "SUV", example: "Maruti Ertiga, Kia Carens", emoji: "🚙" },
+  { slug: "innova-crysta", name: "Premium SUV", example: "Toyota Innova Crysta", emoji: "🚐" },
+];
+
 export default function TaxiFleet({
-  title = "Noida to Delhi Taxi Fleet & Fares",
-  subtitle = "Choose from hatchbacks, sedans, and SUVs — all with fixed fares, AC, and verified drivers.",
+  title,
+  subtitle = "Choose from verified AC sedans and SUVs — all with transparent fares and experienced drivers.",
+  from = "Your City",
+  to = "Destination",
+  fares = [],
 }: TaxiFleetProps) {
+  const PHONE_NUMBER = SITE_CONFIG.phoneDisplay.replace(/\s+/g, "");
+  const cabs: Cab[] = FLEET_CONFIG.map((item) => {
+    const vehicle = VEHICLES.find((v) => v.slug === item.slug) ?? VEHICLES[0];
+    const matched = fares.find((f) => f.vehicleId === vehicle.slug);
+    const defaultFare = calculateFare(100, vehicle.perKm);
+    return {
+      name: item.name,
+      example: item.example,
+      seats: vehicle.passengerCapacity,
+      luggage: vehicle.luggageCapacity,
+      oneWay: matched?.oneWayPrice ?? defaultFare.oneWayFare,
+      roundTrip: matched?.roundTripPrice ?? defaultFare.roundTripFare,
+      emoji: item.emoji,
+      popular: item.popular,
+    };
+  });
+  const heading = title || `${from} to ${to} Taxi Fleet & Fares`;
+
   return (
     <section className="bg-slate-50 py-14">
       <div className="mx-auto max-w-7xl px-6">
@@ -70,7 +70,7 @@ export default function TaxiFleet({
           </p>
 
           <h2 className="text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
-            {title}
+            {heading}
           </h2>
 
           <p className="mt-4 text-base leading-7 text-slate-600">{subtitle}</p>

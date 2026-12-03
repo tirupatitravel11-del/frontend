@@ -58,7 +58,11 @@ export default function EtiosTaxiPage({ data }: { data: RoutePageData }) {
       <RouteDetailsSection route={route} />
 
       {/* 8. Cab Options: Sedan, SUV, Innova, Tempo Traveller */}
-      <EtiosComparison fares={etiosFare} />
+      <EtiosComparison
+        fares={etiosFare}
+        from={route.fromCity}
+        to={route.toCity}
+      />
       <CabSelector
         from={route.fromCity}
         to={route.toCity}

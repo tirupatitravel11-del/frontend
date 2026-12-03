@@ -1,5 +1,13 @@
-const PHONE_NUMBER = "+918726124680";
-const WHATSAPP_NUMBER = "918726124680";
+import { SITE_CONFIG } from "@/app/constants/siteConfig";
+import { VEHICLES } from "@/app/lib/api/route-data/vehicles";
+import { calculateFare } from "@/app/lib/api/route-data/route-generator";
+
+type FareItem = {
+  vehicleId: string;
+  vehicleName: string;
+  oneWayPrice: number;
+  roundTripPrice: number;
+};
 
 type OneWayCab = {
   name: string;
@@ -11,51 +19,41 @@ type OneWayCab = {
   popular?: boolean;
 };
 
-const CABS: OneWayCab[] = [
-  {
-    name: "Hatchback",
-    models: "WagonR, Swift, i20",
-    seats: 4,
-    bags: 2,
-    fare: 1299,
-    extraKm: 12,
-  },
-  {
-    name: "Sedan",
-    models: "Swift Dzire, Honda Amaze",
-    seats: 4,
-    bags: 3,
-    fare: 1599,
-    extraKm: 14,
-    popular: true,
-  },
-  {
-    name: "SUV",
-    models: "Ertiga, Carens, Innova",
-    seats: 6,
-    bags: 4,
-    fare: 2299,
-    extraKm: 17,
-  },
-  {
-    name: "Tempo Traveller",
-    models: "12-Seater",
-    seats: 12,
-    bags: 12,
-    fare: 5499,
-    extraKm: 45,
-  },
-];
-
 interface OneWayFareTableProps {
   from?: string;
   to?: string;
+  fares?: FareItem[];
 }
 
+const FEATURED_CATEGORIES = [
+  { slug: "dzire", name: "Sedan (Swift Dzire)", models: "Swift Dzire, Etios, Amaze", popular: true },
+  { slug: "ertiga", name: "SUV (Ertiga)", models: "Maruti Ertiga, Kia Carens" },
+  { slug: "innova-crysta", name: "Premium SUV", models: "Toyota Innova Crysta" },
+  { slug: "tempo-traveller", name: "Tempo Traveller", models: "Force 12-Seater" },
+];
+
 export default function OneWayFareTable({
-  from = "Noida",
-  to = "Delhi",
+  from = "Pickup City",
+  to = "Destination",
+  fares = [],
 }: OneWayFareTableProps) {
+  const rows: OneWayCab[] = FEATURED_CATEGORIES.map((cat) => {
+    const vehicle = VEHICLES.find((v) => v.slug === cat.slug) ?? VEHICLES[0];
+    const matchedFare = fares.find((f) => f.vehicleId === vehicle.slug);
+    return {
+      name: cat.name,
+      models: cat.models,
+      seats: vehicle.passengerCapacity,
+      bags: vehicle.luggageCapacity,
+      fare: matchedFare?.oneWayPrice ?? calculateFare(100, vehicle.perKm).oneWayFare,
+      extraKm: vehicle.perKm,
+      popular: cat.popular,
+    };
+  });
+
+  const phoneNumber = SITE_CONFIG.phoneDisplay;
+  void phoneNumber;
+
   return (
     <section className="bg-white py-16">
       <div className="mx-auto max-w-7xl px-6">
@@ -104,7 +102,7 @@ export default function OneWayFareTable({
               </thead>
 
               <tbody className="divide-y divide-slate-200">
-                {CABS.map((cab) => (
+                {rows.map((cab) => (
                   <tr
                     key={cab.name}
                     className={

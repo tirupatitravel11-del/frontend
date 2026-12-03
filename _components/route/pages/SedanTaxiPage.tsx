@@ -60,7 +60,7 @@ export default function SedansedanPage({ data }: { data: RoutePageData }) {
       <RouteDetailsSection route={route} />
 
       {/* 8. Cab Options: Sedan, SUV, Innova, Tempo Traveller */}
-      <SedanFleetDetails fares={sedanFare} />
+      <SedanFleetDetails fares={sedanFare} allFares={fares} />
       {/* <CabSelector
         from={route.fromCity}
         to={route.toCity}
@@ -80,7 +80,11 @@ export default function SedansedanPage({ data }: { data: RoutePageData }) {
       <RouteBookingInfoSection route={route} />
 
       {/* Supporting Sections */}
-      <SedanFitGuide fares={fares || data.fares} />
+      <SedanFitGuide
+        fares={fares || data.fares}
+        from={route.fromCity}
+        to={route.toCity}
+      />
       <HowToBook from={route.fromCity} to={route.toCity} />
 
       <AirportSpotlight />

@@ -20,7 +20,10 @@ import {
   Workflow,
 } from "lucide-react";
 import { getCityDetails } from "@/app/lib/api/route-data/route-details-helper";
+import { VEHICLES } from "@/app/lib/api/route-data/vehicles";
+import { calculateFare } from "@/app/lib/api/route-data/route-generator";
 import VehicleFleet from "../Cab/Cabhub/VehicleFleet";
+import AyodhyaAttractionsSection from "@/_components/AyodhyaAttractionsSection";
 
 export type ServiceFormatMode = "taxi" | "airport" | "sightseeing" | "tempo";
 
@@ -29,40 +32,45 @@ interface ServiceProps {
   mode: ServiceFormatMode;
 }
 
-const VEHICLE_FARES = [
+const FARE_CARDS_CONFIG = [
   {
+    slug: "sedan",
     vehicle: "Sedan",
     detail: "Swift Dzire / Toyota Etios / Honda Amaze",
-    capacity: "4 Passengers • 3 Luggage Bags",
-    starting: "₹10/km",
-    oneWayEstimate: "from ₹1,499",
     tag: "Budget & Couple Friendly",
   },
   {
-    vehicle: "SUV",
+    slug: "ertiga",
+    vehicle: "SUV (Ertiga)",
     detail: "Maruti Ertiga / Carens",
-    capacity: "6 Passengers • 4 Luggage Bags",
-    starting: "₹13/km",
-    oneWayEstimate: "from ₹2,199",
     tag: "Family & Extra Boot Space",
   },
   {
+    slug: "innova-crysta",
     vehicle: "Innova Crysta",
     detail: "Toyota Innova Crysta (Luxury SUV)",
-    capacity: "6-7 Passengers • 5 Luggage Bags",
-    starting: "₹16/km",
-    oneWayEstimate: "from ₹2,899",
     tag: "Executive & VIP Comfort",
   },
   {
+    slug: "tempo-traveller",
     vehicle: "Tempo Traveller",
-    detail: "Force Tempo Traveller (12, 16, 20, 24 Seater)",
-    capacity: "12 to 24 Passengers • Large Luggage Space",
-    starting: "₹22/km",
-    oneWayEstimate: "from ₹4,499",
+    detail: "Force Tempo Traveller (12 to 24 Seater)",
     tag: "Large Group & Pilgrimage Tours",
   },
 ];
+
+const VEHICLE_FARES = FARE_CARDS_CONFIG.map((cfg) => {
+  const v = VEHICLES.find((item) => item.slug === cfg.slug) ?? VEHICLES[0];
+  const sampleFare = calculateFare(100, v.perKm).oneWayFare;
+  return {
+    vehicle: cfg.vehicle,
+    detail: cfg.detail,
+    capacity: `${v.passengerCapacity} Passengers • ${v.luggageCapacity} Luggage Bags`,
+    starting: `₹${v.perKm}/km`,
+    oneWayEstimate: `from ₹${sampleFare.toLocaleString("en-IN")} (100 km)`,
+    tag: cfg.tag,
+  };
+});
 
 // =========================================================================
 // 2 & 3. ROUTE OVERVIEW & ROUTE MAP (Distance, travel time, actual route, highways)
@@ -263,9 +271,11 @@ export function ServiceFareCalculator({ city, mode }: ServiceProps) {
 export function ServiceDestinationsAndStops({ city, mode }: ServiceProps) {
   const normCity = city.trim();
   const cityDetails = getCityDetails(normCity, mode);
+  const isAyodhya = normCity.toLowerCase().includes("ayodhya");
 
   return (
-    <section className="border-b border-slate-200 bg-stone-50 py-12 sm:py-16">
+    <>
+      <section className="border-b border-slate-200 bg-stone-50 py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="grid gap-8 lg:grid-cols-2">
           {/* 5. Popular destinations (Destination ke aas-paas ke locations) */}
@@ -336,6 +346,8 @@ export function ServiceDestinationsAndStops({ city, mode }: ServiceProps) {
         </div>
       </div>
     </section>
+    {isAyodhya && <AyodhyaAttractionsSection />}
+    </>
   );
 }
 

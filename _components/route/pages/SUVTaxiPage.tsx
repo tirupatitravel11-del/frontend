@@ -79,7 +79,11 @@ export default function SUVTaxiPage({ data }: { data: RoutePageData }) {
       <RouteBookingInfoSection route={route} />
 
       {/* Supporting Sections */}
-      <SuvFitGuide />
+      <SuvFitGuide
+        fares={fares}
+        from={route.fromCity}
+        to={route.toCity}
+      />
       <HowToBook from={route.fromCity} to={route.toCity} />
 
       <OutstationSpotlight />

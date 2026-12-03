@@ -1,3 +1,9 @@
-import SuvFaqTaxi from "./SuvFaqTaxi";
+"use client";
 
-export default SuvFaqTaxi;
+import RouteVehicleFaqSection, {
+  type RouteVehicleFaqProps,
+} from "@/_components/RouteVehicleFaqSection";
+
+export default function SuvFaq(props: RouteVehicleFaqProps) {
+  return <RouteVehicleFaqSection vehicleType="suv" {...props} />;
+}

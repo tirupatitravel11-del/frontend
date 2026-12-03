@@ -23,6 +23,9 @@ import SixteenSeaterTempoTravellerTaxiPage from "../components/seo-pages/16Seate
 import TwelveSeaterTempoTravellerTaxiPage from "../components/seo-pages/12SeaterTempoTaxiPage";
 import TwentySeaterTempoTravellerTaxiPage from "../components/seo-pages/20SeaterTempoTaxiPage";
 import TwentyFourSeaterTempoTravellerTaxiPage from "../components/seo-pages/24SeaterTempoTaxiPage";
+import { SITE_CONFIG } from "@/app/constants/siteConfig";
+import { VEHICLES } from "@/app/lib/api/route-data/vehicles";
+import { calculateFare } from "@/app/lib/api/route-data/route-generator";
 import LocalSightseeingPage from "../components/seo-pages/LocalSightseeingPage";
 
 type PageProps = {
@@ -65,7 +68,7 @@ export async function generateMetadata({
   } else if (page.service === "amaze" || page.slug.includes("amaze")) {
     seoDescription = `Hire verified Honda Amaze taxi in ${city} for local sightseeing, outstation travel & airport drops. Experienced drivers, clean AC sedans.`;
   } else if (page.service === "ertiga" || page.slug.includes("ertiga")) {
-    seoDescription = `Hire verified Ertiga taxi in ${city} for family trips, group tours, outstation travel & airport transfers. Experienced drivers, spacious 6-7 seater.`;
+    seoDescription = `Hire verified Ertiga taxi in ${city} for family trips, group tours, outstation travel & airport transfers. Experienced drivers, spacious 6-seater.`;
   } else if (page.service === "dzire" || page.slug.includes("dzire")) {
     seoDescription = `Hire verified Dzire taxi in ${city} for local sightseeing, outstation trips & airport transfers. City-expert drivers, clean AC cars.`;
   } else if (page.service === "etios" || page.slug.includes("etios")) {
@@ -99,14 +102,14 @@ export async function generateMetadata({
     page.service === "taxi-contact-number" ||
     page.slug.includes("contact-number")
   ) {
-    seoDescription = `Call Tirupati Travel to book verified taxis in ${city} for local sightseeing, outstation trips & airport transfers. Instant quotes & 24/7 support.`;
+    seoDescription = `Call ${SITE_CONFIG.brandName} to book verified taxis in ${city} for local sightseeing, outstation trips & airport transfers. Instant quotes & 24/7 support.`;
   } else if (
     page.service === "local-sightseeing" ||
     page.slug.includes("local-sightseeing")
   ) {
     seoDescription = `Book verified local sightseeing cab in ${city} for temple tours, heritage walks, city shopping & full-day sightseeing. Expert local drivers & clean AC cabs.`;
   } else if (page.service === "taxi" || page.slug.includes("taxi")) {
-    seoDescription = `Book verified taxi service in ${city} for local sightseeing, outstation journeys & airport transfers. City-expert drivers, clean AC cars. Call 8726124680 for instant booking.`;
+    seoDescription = `Book verified taxi service in ${city} for local sightseeing, outstation journeys & airport transfers. Verified drivers, clean AC cars. Call ${SITE_CONFIG.phoneDisplay} for instant booking.`;
   }
 
   return createSeoMetadata({
@@ -115,6 +118,13 @@ export async function generateMetadata({
     offer: pricing.offer,
     cta: omitBookNow ? "" : pricing.cta,
     description: seoDescription,
+    canonicalPath: `/${page.slug}`,
+    keywords: [
+      page.title,
+      `${city} cab service`,
+      `${city} taxi booking`,
+      SITE_CONFIG.brandName,
+    ],
   });
 }
 
@@ -182,8 +192,77 @@ export default async function SeoPage({ params }: PageProps) {
     </>
   );
 
+  const baseVehicle =
+    VEHICLES.find((v) => v.slug === page.service) ?? VEHICLES[0];
+  const startingOfferPrice = calculateFare(100, baseVehicle.perKm).oneWayFare;
+  const canonicalUrl = `${SITE_CONFIG.siteUrl}/${page.slug}`;
+
+  const seoStructuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_CONFIG.siteUrl,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Cabs",
+            item: `${SITE_CONFIG.siteUrl}/cabs`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: page.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+      {
+        "@type": ["TaxiService", "LocalBusiness"],
+        name: `${SITE_CONFIG.brandName} — ${page.title}`,
+        url: canonicalUrl,
+        image: SITE_CONFIG.defaultOgImageAbsolute,
+        telephone: SITE_CONFIG.phoneHref.replace("tel:", ""),
+        email: SITE_CONFIG.email,
+        priceRange: "₹₹",
+        areaServed: {
+          "@type": "City",
+          name: page.city,
+        },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: SITE_CONFIG.headOfficeAddress,
+          addressLocality: "Varanasi",
+          addressRegion: "UP",
+          postalCode: "221001",
+          addressCountry: "IN",
+        },
+        offers: {
+          "@type": "Offer",
+          name: page.title,
+          priceCurrency: "INR",
+          price: String(startingOfferPrice),
+          availability: "https://schema.org/InStock",
+          url: canonicalUrl,
+        },
+      },
+    ],
+  };
+
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(seoStructuredData),
+        }}
+      />
       {pageContent}
       {page.service !== "taxi" &&
         page.service !== "sedan" &&

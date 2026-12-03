@@ -491,7 +491,7 @@ Please share the final fare and booking confirmation.
 
         <meta
           property="og:image"
-          content={`https://tirupatitravels.com${vehicleDetails.image}`}
+          content={`https://tirupatitravel.in${vehicleDetails.image}`}
         />
 
         <meta
@@ -501,7 +501,7 @@ Please share the final fare and booking confirmation.
 
         <link
           rel="canonical"
-          href="https://tirupatitravels.com/one-way-taxi-service"
+          href="https://tirupatitravel.in/onewaytaxi"
         />
 
       </Head>

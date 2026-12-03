@@ -78,7 +78,12 @@ export default function InnovaCrystaTaxiPage({ data }: { data: RoutePageData }) 
       <RouteBookingInfoSection route={route} />
 
       {/* Supporting Sections */}
-      <FamilyLongDistanceSpotlightTaxi />
+      <FamilyLongDistanceSpotlightTaxi
+        from={route.fromCity}
+        to={route.toCity}
+        distance={`${route.distance} km`}
+        travelTime={route.duration}
+      />
       <HowToBook from={route.fromCity} to={route.toCity} />
 
       {/* <Testimonials /> */}

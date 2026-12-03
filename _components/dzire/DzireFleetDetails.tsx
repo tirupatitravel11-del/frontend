@@ -32,7 +32,11 @@ const DZIRE_FLEET: DzireModel[] = [
   },
 ];
 
-export default function DzireFleetDetails({fares}: any) {
+export default function DzireFleetDetails({
+  fares,
+  from = "Pickup City",
+  to = "Destination",
+}: any) {
   return (
     <section className="bg-stone-50 py-12 sm:py-12 border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -47,7 +51,7 @@ export default function DzireFleetDetails({fares}: any) {
           </h2>
 
           <p className="mt-3 text-sm leading-6 text-slate-600 sm:mt-4 sm:text-base sm:leading-7">
-            Travel comfortably from Noida to Delhi in a well-maintained,
+            Travel comfortably from {from} to {to} in a well-maintained,
             air-conditioned Swift Dzire. It is an ideal choice for families,
             couples, business travellers and airport transfers.
           </p>
@@ -75,7 +79,7 @@ export default function DzireFleetDetails({fares}: any) {
               <div className="relative flex h-48 w-full items-center justify-center overflow-hidden bg-white sm:h-60">
                 <img
                   src={car.image}
-                  alt={`${car.name} taxi from Noida to Delhi`}
+                  alt={`${car.name} taxi from ${from} to ${to}`}
                   className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105 sm:p-4"
                 />
               </div>

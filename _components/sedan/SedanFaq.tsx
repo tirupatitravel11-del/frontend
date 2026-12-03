@@ -1,3 +1,9 @@
-import SedanFaqTaxi from "./SedanFaqTaxi";
+"use client";
 
-export default SedanFaqTaxi;
+import RouteVehicleFaqSection, {
+  type RouteVehicleFaqProps,
+} from "@/_components/RouteVehicleFaqSection";
+
+export default function SedanFaq(props: RouteVehicleFaqProps) {
+  return <RouteVehicleFaqSection vehicleType="sedan" {...props} />;
+}

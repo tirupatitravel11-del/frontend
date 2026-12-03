@@ -59,19 +59,11 @@ function ServicePage({ page }: { page: SeoPageData }) {
             {/* LEFT SIDE */}
             <div className="max-w-3xl">
               {/* Accent line */}
-              <div className="mt-6 flex flex-wrap items-center gap-4 text-sm text-gold">
-  <div className="flex items-center gap-2">
-    <span className="text-lg font-bold text-gold">★★★★★ 4.9/5</span>
-    <span>Customer Rating</span>
-  </div>
-
-  <div className="h-5 w-px bg-white/30" />
-
-  <div>
-    <span className="font-bold text-gold">1,250+</span>{" "}
-    Customers
-  </div>
-</div>
+              <div className="mt-2 flex flex-wrap items-center gap-4 text-sm text-gold">
+                <span className="font-semibold uppercase tracking-wider">24/7 Verified Chauffeurs</span>
+                <span className="text-slate-300">•</span>
+                <span className="font-semibold uppercase tracking-wider">Clean AC Fleet &amp; GST Billing</span>
+              </div>
               {/* Main Heading */}
               <h1 className="text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl md:text-6xl lg:text-7xl">
                 {page.title || "Airport Taxi Service in Ayodhya"}

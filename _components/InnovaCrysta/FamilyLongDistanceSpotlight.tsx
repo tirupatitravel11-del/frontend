@@ -11,7 +11,7 @@ interface FamilyLongDistanceSpotlightProps {
 }
 
 const FAMILY_POINTS = [
-  "Spacious 6-seater cabin — ideal for families and small groups",
+  "Spacious 7-seater cabin — ideal for families and small groups",
   "Large luggage space for suitcases, travel bags and family luggage",
   "Comfortable seating and powerful AC for long-distance journeys",
   "Experienced drivers for highways and outstation routes",
@@ -41,10 +41,10 @@ const JOURNEY_PLAN = [
 ];
 
 export default function FamilyLongDistanceSpotlight({
-  from = "Noida",
-  to = "Delhi",
-  distance = "25 km",
-  travelTime = "1–1.5 hours",
+  from = "Pickup City",
+  to = "Destination",
+  distance = "As per route",
+  travelTime = "Depends on highway traffic",
 }: FamilyLongDistanceSpotlightProps) {
   return (
     <section className="relative overflow-hidden bg-slate-50 py-12 sm:py-16 lg:py-20">

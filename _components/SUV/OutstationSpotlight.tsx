@@ -148,9 +148,10 @@ export default function OutstationSpotlight({
           {/* ===== Example Strip ===== */}
           <div className="rounded-xl bg-gold/10 p-4 sm:p-5">
             <p className="text-sm leading-6 text-slate-700">
-              🚗 <strong className="text-gold">Example:</strong> Noida to
-              Haridwar round trip (approx 480 km over 2 days). You pay the 2-day
-              base limit + actual extra km + tolls. No hidden markups.
+              🚗 <strong className="text-gold">Example:</strong> Ayodhya to
+              Varanasi round trip (approx 440 km over 2 days). You pay the
+              booked package rate + actual extra km + Fastag tolls. No hidden
+              markups.
             </p>
           </div>
 

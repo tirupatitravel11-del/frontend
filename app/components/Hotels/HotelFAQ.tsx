@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import FaqAccordion from "@/_components/FaqAccordion";
 
 const faqs = [
   {
@@ -67,90 +66,13 @@ const faqs = [
 ];
 
 export default function HotelFAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
-    <section className="bg-slate-50 py-12 md:py-12 border-b border-slate-200">
-      {/* FAQ Schema Markup */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema),
-        }}
-      />
-
-      <div className="mx-auto max-w-7xl px-6">
-        {/* Header */}
-        <div className="">
-          <p className="font-semibold uppercase tracking-[4px] text-gold">
-            Frequently Asked Questions
-          </p>
-
-          <h2 className="mt-3 text-4xl font-bold text-stone-900 md:text-5xl">
-            Hotel Booking FAQs
-          </h2>
-
-          <p className=" mt-5 max-w-7xl text-lg leading-8 text-stone-600">
-            Find answers to common questions about hotel bookings, rooms,
-            amenities, prices, cancellations, and your stay.
-          </p>
-        </div>
-
-        {/* Accordion */}
-        <div className="mt-12 space-y-4">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-
-            return (
-              <div
-                key={faq.question}
-                className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition hover:border-gold"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFAQ(index)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-6 px-6 py-5 text-left"
-                >
-                  <span className="text-lg font-bold text-stone-900">
-                    {faq.question}
-                  </span>
-
-                  <ChevronDown
-                    size={22}
-                    className={`shrink-0 text-gold transition-transform duration-300 ${
-                      isOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                {isOpen && (
-                  <div className="border-t border-stone-100 px-6 pb-6 pt-4">
-                    <p className="leading-7 text-stone-600">{faq.answer}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+    <FaqAccordion
+      faqs={faqs}
+      eyebrow="Frequently Asked Questions"
+      heading="Hotel Booking FAQs"
+      subtitle="Find answers to common questions about hotel bookings, rooms, amenities, prices, cancellations, and GST invoices."
+      variant="stone"
+    />
   );
 }

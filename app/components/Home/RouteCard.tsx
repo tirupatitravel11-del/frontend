@@ -6,6 +6,7 @@ interface RouteCardProps {
   to: string;
   distance: string;
   duration: string;
+  fare?: number;
   image: string;
   popular: boolean;
 }
@@ -15,6 +16,7 @@ export default function RouteCard({
   to,
   distance,
   duration,
+  fare,
   image,
   popular,
 }: RouteCardProps) {
@@ -53,6 +55,15 @@ export default function RouteCard({
           <Clock3 size={20} className="text-gold" />
           <span>{duration}</span>
         </div>
+
+        {typeof fare === "number" && (
+          <div className="flex items-center justify-between border-t border-stone-100 pt-3 text-sm">
+            <span className="text-stone-500">One-way starts</span>
+            <span className="text-lg font-bold text-stone-900">
+              ₹{fare.toLocaleString("en-IN")}
+            </span>
+          </div>
+        )}
 
         {/* Visual CTA button (navigation is handled by the outer Link in PopularRoutes) */}
         <span className="mt-4 flex items-center justify-center gap-2 rounded-xl bg-gold px-5 py-3 font-semibold text-white transition hover:opacity-90">

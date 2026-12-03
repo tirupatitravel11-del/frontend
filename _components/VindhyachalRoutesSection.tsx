@@ -1,3 +1,5 @@
+import CityRoutesGrid from "./CityRoutesGrid";
+
 const routes = [
     // 1. Immediate Neighbors & Mirzapur District (0–60 km)
     { slug: "mirzapur", fromCity: "Mirzapur", toCity: "Vindhyachal", distance: 10, duration: "20 - 30 min" },
@@ -126,39 +128,12 @@ const routes = [
 
 export default function VindhyachalRoutesSection() {
     return (
-        <section className="py-12 px-4 bg-gray-50">
-            <div className="max-w-7xl mx-auto">
-                <h2 className="text-3xl font-bold text-center text-gray-900 mb-2">
-                    Book Cab to Vindhyachal from 100+ Cities
-                </h2>
-                <p className="text-center text-gray-500 mb-8">
-                    Choose your pickup city and book a cab to Vindhyachal
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                    {routes.map((route) => (
-                        <a
-                            key={route.slug}
-                            href={`/route/${route.slug}-to-vindhyachal-taxi`}
-                            className="block bg-white rounded-lg border border-gray-200 p-4 hover:shadow-md hover:border-orange-400 transition-all"
-                        >
-                            <div className="flex items-center justify-between mb-2">
-                                <span className="font-semibold text-gray-900">
-                                    {route.fromCity}
-                                </span>
-                                <span className="text-orange-500 text-xl">→</span>
-                                <span className="font-semibold text-orange-600">
-                                    {route.toCity}
-                                </span>
-                            </div>
-                            <div className="flex items-center justify-between text-sm text-gray-500">
-                                <span>📍 {route.distance} km</span>
-                                <span>🕐 {route.duration}</span>
-                            </div>
-                        </a>
-                    ))}
-                </div>
-            </div>
-        </section>
+        <CityRoutesGrid
+            cityName="Vindhyachal"
+            citySlug="vindhyachal"
+            title="Book Cab to Vindhyachal from 100+ Cities"
+            subtitle="Choose your pickup city and book a cab to Vindhyachal"
+            routes={routes}
+        />
     );
 }
