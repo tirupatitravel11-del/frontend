@@ -14,9 +14,11 @@ import {
   Smile,
 } from "lucide-react";
 
-const PHONE_NUMBER = "+91 63900 08503";
-const EMAIL_ADDRESS = "support@tirupatitravels.com";
-const OFFICE_ADDRESS = "Tirupati Travels Office, Main Road, Your City, State - 000000";
+import { SITE_CONFIG } from "@/app/constants/siteConfig";
+
+const PHONE_NUMBER = SITE_CONFIG.phoneDisplay;
+const EMAIL_ADDRESS = SITE_CONFIG.email;
+const OFFICE_ADDRESS = `${SITE_CONFIG.headOfficeAddress} | Ayodhya Branch: ${SITE_CONFIG.ayodhyaBranchAddress}`;
 
 const CONTACT_METHODS = [
   {
@@ -236,8 +238,9 @@ export default function ContactUsPage() {
                 <MapPin size={20} />
               </div>
               <div>
-                <h3 className="text-sm font-semibold text-slate-900">Office Address</h3>
+                <h3 className="text-sm font-semibold text-slate-900">Office Address &amp; GST Info</h3>
                 <p className="mt-1 text-sm text-slate-600">{OFFICE_ADDRESS}</p>
+                <p className="mt-1.5 text-xs font-medium text-amber-700">{SITE_CONFIG.gstSummary}</p>
               </div>
             </div>
 

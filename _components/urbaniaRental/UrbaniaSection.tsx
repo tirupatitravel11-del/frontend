@@ -16,10 +16,10 @@ const UrbaniaSection: React.FC<UrbaniaSectionProps> = ({ city }) => {
     : "Lucknow";
 
   const stats = [
-    { value: "50+", label: "Happy Groups" },
-    { value: "4.9/5", label: "Average Rating" },
-    { value: "98%", label: "On-Time Service" },
-    { value: "24/7", label: "Customer Support" },
+    { value: "10–17", label: "Recliner Seats" },
+    { value: "AC", label: "Individual Vents" },
+    { value: "24/7", label: "Highway Dispatch" },
+    { value: "GST", label: "Invoice Available" },
   ];
 
   const features = [

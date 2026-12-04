@@ -147,14 +147,40 @@ export const GENERIC_PAGE_TYPES = [
 //   );
 // }
 export function calculateFare(distance: number, perKm: number) {
-  const oneWayFare = Math.round(distance * perKm * 1.5 + 500);
-
-  const roundTripFare = Math.round(distance * 2 * perKm * 1.5 + 500);
+  const safeDistance = Math.max(10, Number(distance) || 0);
+  const tierOffset = Math.max(0, perKm - 11);
+  const oneWayFare = Math.max(
+    1099 + tierOffset * 80,
+    Math.round(safeDistance * perKm * 1.35 + 400),
+  );
+  const roundTripFare = Math.max(
+    1799 + tierOffset * 120,
+    Math.round(safeDistance * 2 * perKm + 500),
+  );
 
   return {
     oneWayFare,
     roundTripFare,
   };
+}
+
+export function findRouteByCities(fromCity?: string, toCity?: string): Route | null {
+  if (!fromCity || !toCity) return null;
+  const fromNorm = fromCity.trim().toLowerCase();
+  const toNorm = toCity.trim().toLowerCase();
+  return (
+    ROUTES.find(
+      (r) =>
+        r.fromCity.toLowerCase() === fromNorm &&
+        r.toCity.toLowerCase() === toNorm,
+    ) || null
+  );
+}
+
+export function getStartingFareForRoute(distance: number): number {
+  return Math.min(
+    ...VEHICLES.map((vehicle) => calculateFare(distance, vehicle.perKm).oneWayFare),
+  );
 }
 // ========================================
 // VEHICLE

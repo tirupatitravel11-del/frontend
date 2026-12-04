@@ -2,16 +2,26 @@
 
 import { useMemo, useState } from "react";
 import { BadgeCheck, Fuel, MapPin, Timer } from "lucide-react";
+import { SITE_CONFIG } from "@/app/constants/siteConfig";
 
-const WHATSAPP_NUMBER = "918726124680";
-
-type CabType = "SEDAN" | "SUV" | "HATCHBACK";
+type CabType = "SEDAN" | "SUV" | "TEMPO TRAVELLER" | "URBANIA";
 type FuelType = "CNG" | "DIESEL" | "ELECTRIC" | "PETROL";
+
+interface CabVehicleInput {
+  slug: string;
+  name: string;
+  image: string;
+  cabType?: string;
+  passengerCapacity: number;
+  luggageCapacity?: number;
+  perKm: number;
+  fuelType: string;
+}
 
 interface CabSelectorProps {
   from: string;
   to: string;
-  vehicles: any[];
+  vehicles: CabVehicleInput[];
   fares: {
     vehicleId: string;
     vehicleName: string;
@@ -24,11 +34,11 @@ interface CabSelectorProps {
 type CabOption = {
   model: string;
   image: string;
-  variant: "specific model" | "or similar";
+  variant: string;
   type: CabType;
   seats: number;
-  rating: number;
-  ratingsCount: number;
+  luggage: number;
+  perKm: number;
   tagline: string;
   extraKm: string;
   extraTime: string;
@@ -37,7 +47,6 @@ type CabOption = {
   cancellation: string;
   price: number;
   roundTripPrice: number;
-  taxes: number;
 };
 
 // const CABS: CabOption[] = [
@@ -200,66 +209,42 @@ export default function CabSelector({
   const [models, setModels] = useState<string[]>([]);
   const [fuels, setFuels] = useState<string[]>([]);
 
-  // 3. PASTE THE BLOCK RIGHT HERE (above `const cabs`)
-  const visibleVehicles = defaultCabType
-    ? vehicles.filter((v) =>
-        defaultCabType === "SUV"
-          ? v.cabType === "SUV" || v.cabType === "Premium SUV"
-          : v.cabType?.toUpperCase() === defaultCabType
-      )
-    : vehicles;
-    
-const cabs: CabOption[] = vehicles.map((vehicle) => {
-  const fare = fares.find(
-    (item) => item.vehicleId === vehicle.slug
-  );
-
-  return {
-    model: vehicle.name,
-    image: vehicle.image,
-
-    variant: "specific model",
-
-    type:
-      vehicle.cabType === "SUV" ||
-      vehicle.cabType === "Premium SUV"
+  const cabs: CabOption[] = vehicles.map((vehicle) => {
+    const fare = fares.find((item) => item.vehicleId === vehicle.slug);
+    const rawCabType = String(vehicle.cabType || "").toLowerCase();
+    const mappedType: CabType =
+      rawCabType.includes("suv")
         ? "SUV"
-        : vehicle.cabType === "Sedan"
+        : rawCabType.includes("sedan")
         ? "SEDAN"
-        : "HATCHBACK",
+        : rawCabType.includes("urbania") || vehicle.slug === "urbania"
+        ? "URBANIA"
+        : "TEMPO TRAVELLER";
 
-    seats: vehicle.passengerCapacity,
-
-    // temporary/static UI data
-    rating: 4.5,
-    ratingsCount: 100,
-
-    tagline: `${vehicle.name} comfortable taxi service`,
-
-    extraKm: `₹${vehicle.perKm}/km after included distance`,
-
-    extraTime: "As per booking",
-
-    fuel:
-      vehicle.fuelType.includes("CNG")
+    return {
+      model: vehicle.name,
+      image: vehicle.image,
+      variant: "verified AC fleet",
+      type: mappedType,
+      seats: vehicle.passengerCapacity,
+      luggage: vehicle.luggageCapacity ?? 3,
+      perKm: vehicle.perKm,
+      tagline: `${vehicle.name} (${vehicle.cabType}) for ${from} to ${to}`,
+      extraKm: `₹${vehicle.perKm}/km after included distance`,
+      extraTime: "Transparent waiting & night charges as per booking",
+      fuel: vehicle.fuelType.includes("CNG")
         ? "CNG"
         : vehicle.fuelType.includes("Diesel")
         ? "DIESEL"
         : vehicle.fuelType.includes("Electric")
         ? "ELECTRIC"
         : "PETROL",
-
-    fuelNote: vehicle.fuelType,
-
-    cancellation: "Free till 6 hours of departure",
-
-    price: fare?.oneWayPrice ?? 0,
-
-    roundTripPrice: fare?.roundTripPrice ?? 0,
-
-    taxes: 0,
-  };
-});
+      fuelNote: vehicle.fuelType,
+      cancellation: "Free cancellation up to 6 hours before pickup",
+      price: fare?.oneWayPrice ?? 0,
+      roundTripPrice: fare?.roundTripPrice ?? 0,
+    };
+  });
   const toggle = (
     list: string[],
     set: (v: string[]) => void,
@@ -392,27 +377,22 @@ const resetFilters = () => {
 
                     {/* ===== Details ===== */}
                     <div className="flex-1">
-                      {/* Name + rating */}
+                      {/* Name + specs */}
                       <div className="flex flex-wrap items-center gap-2">
                         <h4 className="text-lg font-bold text-stone-900">
                           {cab.model}
                         </h4>
-                        <span className="text-xs text-stone-400">
-                          {cab.variant}
+                        <span className="rounded bg-stone-100 px-2 py-0.5 text-xs font-medium text-stone-600">
+                          {cab.type}
                         </span>
-                        <span className="rounded bg-emerald-600 px-1.5 py-0.5 text-xs font-bold text-white">
-                          {cab.rating}/5
-                        </span>
-                        <span className="text-xs text-stone-400">
-                          {cab.ratingsCount.toLocaleString("en-IN")} ratings
+                        <span className="rounded bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+                          ₹{cab.perKm}/km
                         </span>
                       </div>
 
                       {/* Meta */}
                       <p className="mt-1.5 text-sm text-stone-600">
-                        {cab.type.charAt(0) + cab.type.slice(1).toLowerCase()}
-                        {"  •  AC  •  "}
-                        {cab.seats} Seats
+                        AC • {cab.seats} Passenger Seats • {cab.luggage} Luggage Bags
                       </p>
 
                       <p className="mt-3 text-sm font-bold text-stone-900">
@@ -468,31 +448,21 @@ const resetFilters = () => {
                     {/* ===== Price & Book ===== */}
                     <div className="flex shrink-0 flex-row items-center justify-between gap-4 md:flex-col md:items-end">
                       <div className="text-right">
-                        <div className="text-right">
-  <p className="text-sm text-stone-500">
-    One Way
-  </p>
-
-  <p className="text-2xl font-bold text-stone-900">
-    ₹ {cab.price.toLocaleString("en-IN")}
-  </p>
-
-  <p className="mt-1 text-sm font-semibold text-gold">
-    Round Trip ₹ {cab.roundTripPrice.toLocaleString("en-IN")}
-  </p>
-
-  <p className="mt-1 text-xs text-stone-500">
-    + ₹{cab.taxes} (Taxes & Charges)
-  </p>
-</div>
+                        <p className="text-sm text-stone-500">One Way</p>
+                        <p className="text-2xl font-bold text-stone-900">
+                          ₹ {cab.price.toLocaleString("en-IN")}
+                        </p>
+                        <p className="mt-1 text-sm font-semibold text-gold">
+                          Round Trip ₹ {cab.roundTripPrice.toLocaleString("en-IN")}
+                        </p>
                         <p className="mt-1 text-xs text-stone-500">
-                          + ₹{cab.taxes} (Taxes &amp; Charges)
+                          Fastag toll &amp; state tax as per actuals
                         </p>
                       </div>
 
                       <a
-                        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-                          `Hello, I want to book ${cab.model} ${from} to ${to} (one way).`,
+                        href={`https://wa.me/${SITE_CONFIG.whatsappNumber}?text=${encodeURIComponent(
+                          `Hello, I want to book ${cab.model} from ${from} to ${to} (One Way ₹${cab.price.toLocaleString("en-IN")}).`,
                         )}`}
                         target="_blank"
                         rel="noopener noreferrer"

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, MapPin, Mail, Clock, MessageCircle } from "lucide-react";
+import { Phone, MapPin, Mail, Clock, ShieldCheck } from "lucide-react";
+import { SITE_CONFIG } from "@/app/constants/siteConfig";
 import {
   FaFacebookF,
   FaInstagram,
@@ -86,16 +87,19 @@ export default function Footer() {
           <div>
             <Image
               src={Logo}
-              alt="Tirupati Travel"
+              alt={SITE_CONFIG.brandName}
               width={220}
               height={70}
               className="rounded-lg bg-white p-2"
             />
 
-            <p className="mt-4 leading-8 text-stone-300">
-              Experience safe, affordable and comfortable travel with Tirupati
-              Travel. We provide Cab Booking, Tour Packages, Hotel Booking and
-              Boat Ride services.
+            <p className="mt-4 leading-7 text-stone-300 text-sm">
+              Experience safe, affordable and comfortable travel with{" "}
+              {SITE_CONFIG.brandName}. We provide Cab Booking, Tempo
+              Travellers, Tour Packages, Hotel Booking and Boat Ride services.
+            </p>
+            <p className="mt-2 text-xs leading-5 text-stone-400">
+              {SITE_CONFIG.gstSummary}
             </p>
 
             <div className="mt-4 mb-4 flex flex-wrap gap-2">
@@ -229,29 +233,47 @@ export default function Footer() {
               Contact Us
             </h3>
 
-            <div className="space-y-5 text-stone-300">
+            <div className="space-y-4 text-sm text-stone-300">
               <div className="flex items-start gap-3">
-                <MapPin className="mt-1 text-gold" size={18} />
+                <MapPin className="mt-1 shrink-0 text-gold" size={18} />
                 <p>
-                  Tirupati Travel Office,
+                  <strong className="text-white">{SITE_CONFIG.brandName}</strong>
                   <br />
-                  Varanasi, Uttar Pradesh
+                  {SITE_CONFIG.headOfficeAddress}
+                  <br />
+                  <span className="text-xs text-stone-400">
+                    Ayodhya Branch: {SITE_CONFIG.ayodhyaBranchAddress}
+                  </span>
                 </p>
               </div>
 
               <div className="flex items-center gap-3">
-                <Phone className="text-gold" size={18} />
-                <span>+91 8726124680</span>
+                <Phone className="shrink-0 text-gold" size={18} />
+                <a href={SITE_CONFIG.phoneHref} className="hover:text-gold">
+                  {SITE_CONFIG.phoneDisplay}
+                </a>
               </div>
 
               <div className="flex items-center gap-3">
-                <Mail className="text-gold" size={18} />
-                <span>info@tirupatitravel.com</span>
+                <Mail className="shrink-0 text-gold" size={18} />
+                <a
+                  href={`mailto:${SITE_CONFIG.email}`}
+                  className="hover:text-gold"
+                >
+                  {SITE_CONFIG.email}
+                </a>
               </div>
 
               <div className="flex items-center gap-3">
-                <Clock className="text-gold" size={18} />
+                <Clock className="shrink-0 text-gold" size={18} />
                 <span>24×7 Customer Support</span>
+              </div>
+
+              <div className="flex items-start gap-3">
+                <ShieldCheck className="mt-0.5 shrink-0 text-gold" size={18} />
+                <span className="text-xs text-stone-400">
+                  {SITE_CONFIG.registrationNote}
+                </span>
               </div>
             </div>
           </div>
@@ -262,7 +284,8 @@ export default function Footer() {
         <div className="mt-4 border-t border-stone-700 pt-8">
           <div className="flex flex-col items-center justify-between gap-4 text-center text-stone-400 md:flex-row">
             <p>
-              © {new Date().getFullYear()} Tirupati Travel. All Rights Reserved.
+              © {new Date().getFullYear()} {SITE_CONFIG.brandName}. All Rights
+              Reserved.
             </p>
 
             {/* <div className="flex flex-wrap justify-center gap-5">

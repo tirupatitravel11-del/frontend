@@ -17,23 +17,31 @@ const ALTERNATIVES = [
     points: [
       "You're travelling with up to 4 people",
       "You're carrying 2–3 suitcases max",
-      "You want comfort at a lower fare",
+      "You want comfort at a lower per-km fare",
     ],
-    fare: "From ₹1,599 one-way",
+    fare: "From ₹11/km outstation rate",
   },
   {
     icon: CarFront,
     cab: "Go with a Tempo Traveller if…",
     points: [
-      "You're travelling in a group of 8–12 people",
+      "You're travelling in a group of 8–12+ people",
       "You need maximum legroom and luggage space",
       "You're planning a long outstation journey",
     ],
-    fare: "From ₹5,499 one-way",
+    fare: "From ₹21/km outstation rate",
   },
 ];
 
-export default function SuvFitGuide() {
+export default function SuvFitGuide({
+  fares,
+  from = "your pickup city",
+  to = "your destination",
+}: any) {
+  const ertigaFare =
+    fares?.find?.((f: any) => f.vehicleId === "ertiga")?.oneWayPrice ??
+    fares?.[0]?.oneWayPrice ??
+    0;
   return (
     <section className="bg-stone-50 py-10 sm:py-12 border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -89,16 +97,18 @@ export default function SuvFitGuide() {
 
             <p className="mt-4 text-sm leading-6 text-white/90 sm:text-[15px] sm:leading-7">
               6–7 spacious seats • space for 4–5 large bags • commanding ride
-              height — perfect for groups, families and events from Noida to
-              Delhi.
+              height — perfect for groups, families and events from {from} to{" "}
+              {to}.
             </p>
 
-            <p className="mt-6 text-2xl font-bold sm:text-3xl">
-              ₹1,800{" "}
-              <span className="text-sm font-medium text-white/80 sm:text-base">
-                one-way (Ertiga)
-              </span>
-            </p>
+            {ertigaFare > 0 && (
+              <p className="mt-6 text-2xl font-bold sm:text-3xl">
+                ₹{ertigaFare.toLocaleString("en-IN")}{" "}
+                <span className="text-sm font-medium text-white/80 sm:text-base">
+                  one-way (Ertiga)
+                </span>
+              </p>
+            )}
 
             <a
               href={`tel:${PHONE_NUMBER}`}

@@ -36,7 +36,7 @@ const BENEFITS = [
     icon: Plane,
     title: "Airport Transfers",
     description:
-      "Convenient group transportation between Noida and Delhi Airport.",
+      "Convenient group transportation for outstation and regional airport transfers.",
   },
   {
     icon: MapPinned,

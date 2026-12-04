@@ -1,5 +1,9 @@
 "use client";
 
-import InnovaCrystaFaq from "./InnovaCrystaFaq";
+import RouteVehicleFaqSection, {
+  type RouteVehicleFaqProps,
+} from "@/_components/RouteVehicleFaqSection";
 
-export default InnovaCrystaFaq;
+export default function InnovaFaq(props: RouteVehicleFaqProps) {
+  return <RouteVehicleFaqSection vehicleType="innova" {...props} />;
+}

@@ -4,7 +4,7 @@ const PHONE_NUMBER = "+918726124680";
 const WHATSAPP_NUMBER = "918726124680";
 
 const FAMILY_POINTS = [
-  "Spacious 6-seater cabin — ideal for families and small groups",
+  "Spacious 7-seater cabin — ideal for families and small groups",
   "Large luggage space for suitcases, travel bags and family luggage",
   "Comfortable seating and powerful AC for long-distance journeys",
   "Experienced drivers for highways and outstation routes",
@@ -33,7 +33,19 @@ const JOURNEY_PLAN = [
   },
 ];
 
-export default function FamilyLongDistanceSpotlightTaxi() {
+interface FamilyLongDistanceSpotlightTaxiProps {
+  from?: string;
+  to?: string;
+  distance?: string;
+  travelTime?: string;
+}
+
+export default function FamilyLongDistanceSpotlightTaxi({
+  from,
+  to,
+  distance,
+  travelTime,
+}: FamilyLongDistanceSpotlightTaxiProps) {
   return (
     <section className="relative overflow-hidden bg-stone-50 py-12 sm:py-16 lg:py-12 border-b border-slate-200">
       {/* Decorative Glow */}
@@ -50,13 +62,17 @@ export default function FamilyLongDistanceSpotlightTaxi() {
 
           {/* Heading */}
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl lg:leading-tight">
-            Premium Long Distance Family Rides by{" "}
+            {from && to
+              ? `${from} to ${to} Family Rides by `
+              : "Premium Long Distance Family Rides by "}
             <span className="text-gold">Innova Crysta</span>
           </h2>
 
           {/* Description */}
           <p className="mt-4 max-w-xl text-sm leading-6 text-slate-600 sm:mt-5 sm:text-base sm:leading-7">
-            Planning a family trip, wedding travel, or a long-distance journey?
+            Planning a family trip, wedding travel, or an outstation journey
+            {from && to ? ` from ${from} to ${to}` : ""}
+            {distance && travelTime ? ` (${distance}, approx. ${travelTime})` : ""}?
             Travel in a spacious Toyota Innova Crysta with comfortable seating,
             powerful AC, and plenty of luggage space for a smooth, safe, and
             relaxed ride.

@@ -41,7 +41,7 @@ export const VEHICLES: Vehicle[] = [
     airCondition: true,
     fuelType: "Petrol / CNG",
     transmission: "Manual",
-    perKm: 10,
+    perKm: 11,
   },
 
   {
@@ -56,7 +56,7 @@ export const VEHICLES: Vehicle[] = [
     airCondition: true,
     fuelType: "CNG / Petrol",
     transmission: "Manual",
-    perKm: 10,
+    perKm: 12,
   },
 
   {
@@ -65,13 +65,13 @@ export const VEHICLES: Vehicle[] = [
     pageType: "amaze-taxi",
     brand: "Honda",
     cabType: "Sedan",
-    passengerCapacity: 5,
+    passengerCapacity: 4,
     luggageCapacity: 3,
     image: "/amaze.webp",
     airCondition: true,
     fuelType: "Petrol",
     transmission: "Manual / CVT",
-    perKm: 10,
+    perKm: 13,
   },
 
   {
@@ -81,12 +81,12 @@ export const VEHICLES: Vehicle[] = [
     brand: "Toyota",
     cabType: "Sedan",
     passengerCapacity: 4,
-    luggageCapacity: 3,
+    luggageCapacity: 4,
     image: "/etios.avif",
     airCondition: true,
     fuelType: "Diesel / Petrol",
     transmission: "Manual",
-    perKm: 10,
+    perKm: 14,
   },
 
   // =========================
@@ -104,7 +104,7 @@ export const VEHICLES: Vehicle[] = [
     airCondition: true,
     fuelType: "Petrol / CNG",
     transmission: "Manual",
-    perKm: 13,
+    perKm: 15,
   },
 
   {
@@ -113,13 +113,13 @@ export const VEHICLES: Vehicle[] = [
     pageType: "innova-crysta-taxi",
     brand: "Toyota",
     cabType: "Premium SUV",
-    passengerCapacity: 6,
+    passengerCapacity: 7,
     luggageCapacity: 5,
     image: "/innova.avif",
     airCondition: true,
     fuelType: "Diesel",
     transmission: "Manual",
-    perKm: 16,
+    perKm: 18,
   },
 
   // =========================
@@ -137,15 +137,15 @@ export const VEHICLES: Vehicle[] = [
     airCondition: true,
     fuelType: "Diesel",
     transmission: "Manual",
-    perKm: 20,
+    perKm: 21,
   },
 
   {
-    slug: "luxury-tempo-traveller",
-    name: "Luxury Tempo Traveller",
-    pageType: "luxury-tempo-traveller",
+    slug: "12-seater-tempo-traveller",
+    name: "12 Seater Tempo Traveller",
+    pageType: "12-seater-tempo-traveller",
     brand: "Force",
-    cabType: "Luxury Tempo Traveller",
+    cabType: "Tempo Traveller",
     passengerCapacity: 12,
     luggageCapacity: 8,
     image: "/tempo1.jpeg",
@@ -156,11 +156,11 @@ export const VEHICLES: Vehicle[] = [
   },
 
   {
-    slug: "12-seater-tempo-traveller",
-    name: "12 Seater Tempo Traveller",
-    pageType: "12-seater-tempo-traveller",
+    slug: "luxury-tempo-traveller",
+    name: "Luxury Tempo Traveller",
+    pageType: "luxury-tempo-traveller",
     brand: "Force",
-    cabType: "Tempo Traveller",
+    cabType: "Luxury Tempo Traveller",
     passengerCapacity: 12,
     luggageCapacity: 8,
     image: "/tempo1.jpeg",
@@ -182,7 +182,7 @@ export const VEHICLES: Vehicle[] = [
     airCondition: true,
     fuelType: "Diesel",
     transmission: "Manual",
-    perKm: 22,
+    perKm: 25,
   },
 
   {
@@ -197,7 +197,7 @@ export const VEHICLES: Vehicle[] = [
     airCondition: true,
     fuelType: "Diesel",
     transmission: "Manual",
-    perKm: 22,
+    perKm: 27,
   },
 
   {
@@ -212,7 +212,7 @@ export const VEHICLES: Vehicle[] = [
     airCondition: true,
     fuelType: "Diesel",
     transmission: "Manual",
-    perKm: 23,
+    perKm: 29,
   },
 
   // =========================
@@ -226,11 +226,11 @@ export const VEHICLES: Vehicle[] = [
     cabType: "Urbania",
     passengerCapacity: 16,
     luggageCapacity: 10,
-    image: "../Urbania.png",
+    image: "/Urbania.png",
     airCondition: true,
     fuelType: "Diesel",
     transmission: "Manual",
-    perKm: 30,
+    perKm: 32,
   },
 ];
 

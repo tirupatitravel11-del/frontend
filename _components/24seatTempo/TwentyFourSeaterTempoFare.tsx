@@ -17,10 +17,10 @@ interface Props {
 }
 
 export default function TwentyFourSeaterTempoFare({
-  from = "Noida",
-  to = "Delhi",
-  oneWayFare = 7500,
-  roundTripFare = 12000,
+  from = "Pickup City",
+  to = "Destination",
+  oneWayFare = 4315,
+  roundTripFare = 6300,
 }: Props) {
   const features = [
     "Private 24 Seater Tempo Traveller",

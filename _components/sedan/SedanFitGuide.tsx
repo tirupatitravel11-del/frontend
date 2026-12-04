@@ -13,27 +13,31 @@ const SEDAN_FITS = [
 const ALTERNATIVES = [
   {
     icon: Car,
-    cab: "Go with a Hatchback if…",
+    cab: "Go with an Economy Sedan (₹11/km) if…",
     points: [
       "You're travelling solo or as a couple",
-      "You're carrying only small bags",
-      "The lowest fare is your main goal",
+      "You're carrying 2–3 suitcases",
+      "The lowest per-km fare is your main goal",
     ],
-    fare: "From ₹1,299 one-way",
+    fare: "₹11/km outstation rate",
   },
   {
     icon: CarFront,
-    cab: "Go with an SUV if…",
+    cab: "Go with an SUV (Ertiga/Crysta) if…",
     points: [
-      "You're travelling in a group of 5–7 people",
+      "You're travelling in a group of 6–7 people",
       "You're carrying heavy or extra luggage",
       "You want a high ride with maximum space",
     ],
-    fare: "From ₹2,299 one-way",
+    fare: "From ₹15/km outstation rate",
   },
 ];
 
-export default function SedanFitGuide({ fares }: any) {
+export default function SedanFitGuide({
+  fares,
+  from = "your pickup city",
+  to = "your destination",
+}: any) {
   return (
     <section className="bg-stone-50 py-12 sm:py-12 border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -89,11 +93,11 @@ export default function SedanFitGuide({ fares }: any) {
 
             <p className="mt-3 text-sm leading-6 text-white/90 sm:mt-4 sm:text-[15px] sm:leading-7">
               4 comfortable seats • space for 3 large bags • powerful AC — the
-              perfect balance of comfort and price for Noida to Delhi.
+              perfect balance of comfort and price for {from} to {to}.
             </p>
 
             <p className="mt-5 text-2xl font-bold sm:mt-6 sm:text-3xl">
-              ₹{fares[0].oneWayPrice}
+              ₹{(fares?.[0]?.oneWayPrice || 0).toLocaleString("en-IN")}
               <span className="text-sm font-medium text-white/80 sm:text-base">
                 {" "}one-way
               </span>

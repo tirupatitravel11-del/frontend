@@ -3,6 +3,7 @@ import { Car, Fuel, Luggage, Users, Zap } from "lucide-react";
 const PHONE_NUMBER = "+918726124680";
 
 type SedanModel = {
+  slug: string;
   name: string;
   tagline: string;
   image: string;
@@ -18,6 +19,7 @@ type SedanModel = {
 
 const SEDANS: SedanModel[] = [
   {
+    slug: "dzire",
     name: "Maruti Swift Dzire",
     tagline: "The Reliable & Economical Choice",
     image: "/dezire_white.png",
@@ -31,6 +33,7 @@ const SEDANS: SedanModel[] = [
     popular: true,
   },
   {
+    slug: "amaze",
     name: "Honda Amaze",
     tagline: "Best-in-Class Boot Space",
     image: "/amaze.webp",
@@ -38,23 +41,35 @@ const SEDANS: SedanModel[] = [
     bootSpace: "420 Liters",
     seats: 4,
     bags: 3,
-    oneWayFare: 1649,
-    roundTripFare: 2749,
+    oneWayFare: 1749,
+    roundTripFare: 2999,
   },
   {
+    slug: "etios",
     name: "Toyota Etios",
     tagline: "Reliable & Comfortable Sedan",
     image: "/etios.avif",
     fuel: "Diesel / Petrol",
     bootSpace: "595 Liters",
     seats: 4,
-    bags: 3,
-    oneWayFare: 1699,
-    roundTripFare: 2799,
+    bags: 4,
+    oneWayFare: 1899,
+    roundTripFare: 3199,
   },
 ];
 
-export default function SedanFleetDetails({fares}: any) {
+export default function SedanFleetDetails({
+  fares,
+  allFares,
+}: {
+  fares?: any;
+  allFares?: any[];
+}) {
+  const faresList = Array.isArray(allFares)
+    ? allFares
+    : Array.isArray(fares)
+    ? fares
+    : [];
   return (
     <section className="bg-stone-50 py-12 sm:py-12 border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -76,7 +91,17 @@ export default function SedanFleetDetails({fares}: any) {
 
         {/* ===== Fleet Grid ===== */}
         <div className="grid gap-5 sm:gap-8 md:grid-cols-2 lg:grid-cols-3">
-          {SEDANS.map((car) => (
+          {SEDANS.map((car) => {
+            const matchedFare = faresList.find(
+              (f: any) => f.vehicleId === car.slug,
+            );
+            const oneWayPrice =
+              matchedFare?.oneWayPrice ?? fares?.oneWayPrice ?? car.oneWayFare;
+            const roundTripPrice =
+              matchedFare?.roundTripPrice ??
+              fares?.roundTripPrice ??
+              car.roundTripFare;
+            return (
             <article
               key={car.name}
               className={`group relative flex flex-col overflow-hidden rounded-2xl border bg-white shadow-sm transition-all duration-300 hover:-translate-y-2 hover:shadow-xl ${
@@ -157,7 +182,7 @@ export default function SedanFleetDetails({fares}: any) {
                     </span>
 
                     <span className="text-base font-bold text-slate-900 sm:text-lg">
-                      ₹{fares.oneWayPrice.toLocaleString("en-IN")}
+                      ₹{oneWayPrice.toLocaleString("en-IN")}
                     </span>
                   </div>
 
@@ -167,7 +192,7 @@ export default function SedanFleetDetails({fares}: any) {
                     </span>
 
                     <span className="text-base font-bold text-gold sm:text-lg">
-                      ₹{fares.roundTripPrice.toLocaleString("en-IN")}
+                      ₹{roundTripPrice.toLocaleString("en-IN")}
                     </span>
                   </div>
                 </div>
@@ -182,7 +207,8 @@ export default function SedanFleetDetails({fares}: any) {
                 </a>
               </div>
             </article>
-          ))}
+            );
+          })}
         </div>
 
         {/* ===== Bottom Note ===== */}

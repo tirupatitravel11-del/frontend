@@ -13,10 +13,10 @@ interface TempoTravellerFareProps {
 }
 
 export default function TempoTravellerFare({
-  from = "Noida",
-  to = "Delhi",
-  oneWayFare = 4500,
-  roundTripFare = 7500,
+  from = "Pickup City",
+  to = "Destination",
+  oneWayFare = 3370,
+  roundTripFare = 4900,
 }: TempoTravellerFareProps) {
   const bookWhatsApp = (tripType: string) => {
     const message = `Hello, I want to book a 12 Seater Tempo Traveller.

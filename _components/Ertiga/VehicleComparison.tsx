@@ -11,7 +11,7 @@ const ERTIGA_POINTS = [
 const ALTERNATIVES = [
   {
     name: "Swift Dzire",
-    fare: "From ₹1,599 one-way",
+    fare: "₹12/km outstation rate",
     points: [
       "You're travelling with up to 4 people",
       "You're carrying 2–3 suitcases max",
@@ -20,16 +20,20 @@ const ALTERNATIVES = [
   },
   {
     name: "Toyota Etios",
-    fare: "From ₹1,699 one-way",
+    fare: "₹14/km outstation rate",
     points: [
       "You're carrying 3–4 large suitcases — Etios has a huge 595-litre boot",
-      "You want a dependable diesel option for longer drives",
+      "You want a dependable option for longer drives",
       "You need maximum luggage space at a budget fare",
     ],
   },
 ];
 
-export default function VehicleComparison({ fares }: any) {
+export default function VehicleComparison({
+  fares,
+  from = "your pickup city",
+  to = "your destination",
+}: any) {
   return (
     <section className="bg-stone-50 py-12 sm:py-12 border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-6">
@@ -83,13 +87,14 @@ export default function VehicleComparison({ fares }: any) {
             </h3>
 
             <p className="mt-4 text-sm leading-6 text-white/90">
-              6–7 spacious seats • space for 4–5 large bags • commanding ride
-              height — perfect for groups, families and events from Noida to
-              Delhi.
+              6 spacious seats • space for 4 large bags • commanding ride height
+              — perfect for groups, families and events from {from} to {to}.
             </p>
 
             <p className="mt-6 flex items-baseline gap-2">
-              <span className="text-xl font-black">₹{fares.oneWayPrice}</span>
+              <span className="text-xl font-black">
+                ₹{(fares?.oneWayPrice || 0).toLocaleString("en-IN")}
+              </span>
               <span className="text-sm text-white/90">one-way (Ertiga)</span>
             </p>
 

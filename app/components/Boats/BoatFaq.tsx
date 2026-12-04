@@ -1,7 +1,6 @@
 "use client";
 
-import { useState } from "react";
-import { ChevronDown } from "lucide-react";
+import FaqAccordion from "@/_components/FaqAccordion";
 
 const faqs = [
   {
@@ -57,98 +56,13 @@ const faqs = [
 ];
 
 export default function BoatFAQ() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-
-  const toggleFAQ = (index: number) => {
-    setOpenIndex(openIndex === index ? null : index);
-  };
-
-  const faqSchema = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: faqs.map((faq) => ({
-      "@type": "Question",
-      name: faq.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: faq.answer,
-      },
-    })),
-  };
-
   return (
-    <section className="bg-stone-50 py-12 md:py-12 border-b border-slate-200">
-      {/* FAQ Schema Markup */}
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(faqSchema),
-        }}
-      />
-
-      <div className="mx-auto max-w-7xl px-5 sm:px-6">
-        {/* Header */}
-        <div className="text-center">
-          <p className="font-semibold uppercase tracking-[4px] text-gold">
-            Frequently Asked Questions
-          </p>
-
-          <h2 className="mt-3 text-3xl font-bold text-stone-900 md:text-5xl">
-            Boat Ride FAQs
-          </h2>
-
-          <p className="mx-auto mt-5 max-w-7xl text-base leading-7 text-stone-600 md:text-lg">
-            Find answers to common questions about boat rides, safety,
-            bookings, private boats, timings, cancellations, and more.
-          </p>
-        </div>
-
-        {/* Accordion */}
-        <div className="mt-10 space-y-4 md:mt-12">
-          {faqs.map((faq, index) => {
-            const isOpen = openIndex === index;
-
-            return (
-              <div
-                key={faq.question}
-                className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm transition-all duration-300 hover:border-gold/60 hover:shadow-md"
-              >
-                <button
-                  type="button"
-                  onClick={() => toggleFAQ(index)}
-                  aria-expanded={isOpen}
-                  aria-controls={`boat-faq-answer-${index}`}
-                  className="flex w-full items-center justify-between gap-5 px-5 py-5 text-left sm:px-6"
-                >
-                  <span className="text-base font-bold leading-6 text-stone-900 sm:text-lg">
-                    {faq.question}
-                  </span>
-
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold/10">
-                    <ChevronDown
-                      size={20}
-                      className={`text-gold transition-transform duration-300 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </span>
-                </button>
-
-                {isOpen && (
-                  <div
-                    id={`boat-faq-answer-${index}`}
-                    className="border-t border-stone-100 px-5 pb-6 pt-4 sm:px-6"
-                  >
-                    <p className="text-sm leading-7 text-stone-600 sm:text-base">
-                      {faq.answer}
-                    </p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </section>
+    <FaqAccordion
+      faqs={faqs}
+      eyebrow="Frequently Asked Questions"
+      heading="Boat Ride FAQs"
+      subtitle="Find answers to common questions about boat rides, safety, bookings, private boats, timings, and cancellations."
+      variant="stone"
+    />
   );
 }

@@ -59,7 +59,11 @@ export default function ErtigaTaxiPage({ data }: { data: RoutePageData }) {
       <RouteDetailsSection route={route} />
 
       {/* 8. Cab Options: Sedan, SUV, Innova, Tempo Traveller */}
-      <VehicleComparison fares={ertigaFare} />
+      <VehicleComparison
+        fares={ertigaFare}
+        from={route.fromCity}
+        to={route.toCity}
+      />
       {/* Supporting Sections */}
       <ErtigaStorySection />
       <CabSelector

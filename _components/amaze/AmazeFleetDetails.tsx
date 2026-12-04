@@ -42,11 +42,15 @@ type Vehicle = {
 type AmazeFleetDetailsProps = {
   fares: Fare[];
   vehicles: Vehicle[];
+  from?: string;
+  to?: string;
 };
 
 export default function AmazeFleetDetails({
   fares,
   vehicles,
+  from = "Pickup City",
+  to = "Destination",
 }: AmazeFleetDetailsProps) {
   // console.log(fares, "fleet fares");
   // console.log(vehicles, "fleet vehicles");
@@ -170,7 +174,7 @@ export default function AmazeFleetDetails({
           </p>
 
           <h2 className="text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
-            Taxi from Noida to Delhi
+            Taxi from {from} to {to}
           </h2>
 
           <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
@@ -205,7 +209,7 @@ export default function AmazeFleetDetails({
                 <div className="relative flex h-48 w-full items-center justify-center overflow-hidden bg-white sm:h-60">
                   <img
                     src={vehicle.image || "/amaze.webp"}
-                    alt={`${vehicle.name || "Taxi"} from Noida to Delhi`}
+                    alt={`${vehicle.name || "Taxi"} from ${from} to ${to}`}
                     className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-105 sm:p-4"
                   />
                 </div>

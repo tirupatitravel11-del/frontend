@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_CONFIG } from "../constants/siteConfig";
 
 export const metadata: Metadata = {
   title: "Hotels in India | Affordable Stays & 10% Off | Tirupati Travels",
@@ -15,22 +16,31 @@ export const metadata: Metadata = {
     "verified stays India",
   ],
   alternates: {
-    canonical: "https://tirupatitravel.in/hotel",
+    canonical: `${SITE_CONFIG.siteUrl}/hotel`,
   },
   openGraph: {
     title: "Hotels in India | Affordable Stays & 10% Off | Tirupati Travels",
     description:
       "Book comfortable, verified hotels across India with transparent pricing, flexible check-in options, and dedicated customer support.",
-    url: "https://tirupatitravel.in/hotel",
-    siteName: "Tirupati Travels",
+    url: `${SITE_CONFIG.siteUrl}/hotel`,
+    siteName: SITE_CONFIG.brandName,
     type: "website",
     locale: "en_IN",
+    images: [
+      {
+        url: "/GrandHotelNewDelhi.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Verified Hotels Across India - Tirupati Travels",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Hotels in India | Affordable Stays & 10% Off | Tirupati Travels",
     description:
       "Discover verified budget, family, business, and luxury hotels across India with Tirupati Travels.",
+    images: ["/GrandHotelNewDelhi.jpg"],
   },
   robots: {
     index: true,

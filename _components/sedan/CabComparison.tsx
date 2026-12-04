@@ -67,12 +67,12 @@ const ROWS: CompareRow[] = [
     },
   },
   {
-    feature: "Starting One-Way Fare",
+    feature: "Per-Km Base Rate",
     values: {
-      sedan: "From ₹1,599",
-      suv: "From ₹2,299",
-      tempo: "From ₹3,500",
-      urbania: "From ₹3,500",
+      sedan: "From ₹11/km",
+      suv: "From ₹15/km",
+      tempo: "From ₹21/km",
+      urbania: "From ₹32/km",
     },
   },
 ];

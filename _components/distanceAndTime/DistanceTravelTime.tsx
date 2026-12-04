@@ -36,19 +36,18 @@ const TRAVEL_TIMES = [
   },
 ];
 
-const ROUTE_POINTS = [
-  "Pickup from your preferred location in Noida",
-  "Direct road journey towards Delhi",
-  "Flexible pickup and drop locations",
-  "Private cab — no sharing with other passengers",
-];
-
 export default function DistanceTravelTime({
-  from = "Noida",
-  to = "Delhi",
-  distance = "25 km",
-  travelTime = "45 min–1.5 hr",
+  from = "Pickup City",
+  to = "Destination",
+  distance = "As per route",
+  travelTime = "Depends on highway traffic",
 }: DistanceTravelTimeProps) {
+  const ROUTE_POINTS = [
+    `Doorstep pickup from your preferred location in ${from}`,
+    `Direct highway road journey towards ${to}`,
+    "Flexible pickup and drop points (hotel, station, or airport)",
+    "Private AC cab — dedicated to your group with no sharing",
+  ];
   return (
     <section className="relative overflow-hidden bg-white py-12 sm:py-16 lg:py-20">
       {/* Decorative Glow */}

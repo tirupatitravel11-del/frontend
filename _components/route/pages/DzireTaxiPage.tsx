@@ -78,7 +78,7 @@ export default function DzireTaxiPage({ data }: { data: RoutePageData }) {
       <RouteBookingInfoSection route={route} />
 
       {/* Supporting Sections */}
-      <DzireFitGuide fares={dzireFare} />
+      <DzireFitGuide fares={dzireFare} from={route.fromCity} to={route.toCity} />
       <HowToBook from={route.fromCity} to={route.toCity} />
 
       {/* <Testimonials /> */}

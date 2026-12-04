@@ -75,9 +75,9 @@ function ServicePage({ page, icon }: { page: SeoPageData; icon: string }) {
             {/* Accent line */}
             <div className="mb-6 h-1 w-12 rounded-full bg-gold" />
 
-            {/* Trust Rating */}
+            {/* Service Highlights */}
             <p className="mb-4 text-sm font-semibold uppercase tracking-[3px] text-gold">
-              ⭐ 4.9/5 Rating • Trusted by 1,250+ Users
+              24/7 Outstation &amp; Local Cab Service • GST Billing Available
             </p>
 
             {/* Main Heading */}

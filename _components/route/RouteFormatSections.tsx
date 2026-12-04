@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { getRouteDetails } from "@/app/lib/api/route-data/route-details-helper";
+import AyodhyaAttractionsSection from "@/_components/AyodhyaAttractionsSection";
 
 interface RouteProps {
   route: {
@@ -195,9 +196,21 @@ export function RouteMapSection({ route }: RouteProps) {
                   </div>
                   <div>
                     <p className="text-xs font-bold uppercase text-slate-400">
-                      Road Infrastructure &amp; Quality
+                      Key Towns &amp; Road Quality
                     </p>
-                    <p className="mt-1 text-sm leading-6 text-slate-700">
+                    {details.intermediateTowns.length > 0 && (
+                      <div className="mt-1.5 flex flex-wrap gap-1.5">
+                        {details.intermediateTowns.map((town) => (
+                          <span
+                            key={town}
+                            className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700"
+                          >
+                            {town}
+                          </span>
+                        ))}
+                      </div>
+                    )}
+                    <p className="mt-2 text-sm leading-6 text-slate-700">
                       {details.roadCondition}
                     </p>
                   </div>
@@ -211,7 +224,7 @@ export function RouteMapSection({ route }: RouteProps) {
                   </div>
                   <div>
                     <p className="text-xs font-bold uppercase text-slate-400">
-                      Toll &amp; Fastag Information
+                      Toll &amp; Fastag Estimate ({details.tollEstimate})
                     </p>
                     <p className="mt-1 text-sm leading-6 text-slate-700">
                       {details.tollInfo}
@@ -257,45 +270,52 @@ export function RoutePopularDestinationsSection({ route }: RouteProps) {
     route.duration
   );
 
-  return (
-    <section className="border-b border-slate-200 bg-stone-50 py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mx-auto max-w-7xl text-center">
-          <p className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[3px] text-gold sm:text-sm">
-            <Map className="h-4 w-4" />
-            Explore Around {route.toCity}
-          </p>
-          <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
-            Popular Destinations in &amp; Around {route.toCity}
-          </h2>
-          <p className="mt-4 text-base leading-7 text-slate-600">
-            Visiting {route.toCity}? You can easily extend your taxi trip or plan
-            local temple darshan, historical sightseeing, and shopping visits
-            with your cab. Here are top places to explore in and around{" "}
-            {route.toCity}:
-          </p>
-        </div>
+  const isAyodhyaRoute =
+    route.toCity.toLowerCase().includes("ayodhya") ||
+    route.fromCity.toLowerCase().includes("ayodhya");
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {details.popularDestinations.map((destination, index) => (
-            <div
-              key={destination}
-              className="group rounded-2xl border border-slate-200 bg-stone-50 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/40 hover:bg-white hover:shadow-md"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/10 font-bold text-gold transition-colors group-hover:bg-gold group-hover:text-white">
-                {index + 1}
+  return (
+    <>
+      <section className="border-b border-slate-200 bg-stone-50 py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="mx-auto max-w-7xl text-center">
+            <p className="flex items-center justify-center gap-2 text-xs font-bold uppercase tracking-[3px] text-gold sm:text-sm">
+              <Map className="h-4 w-4" />
+              Explore Around {route.toCity}
+            </p>
+            <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl md:text-4xl">
+              Popular Destinations in &amp; Around {route.toCity}
+            </h2>
+            <p className="mt-4 text-base leading-7 text-slate-600">
+              Visiting {route.toCity}? You can easily extend your taxi trip or plan
+              local temple darshan, historical sightseeing, and shopping visits
+              with your cab. Here are top places to explore in and around{" "}
+              {route.toCity}:
+            </p>
+          </div>
+
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {details.popularDestinations.map((destination, index) => (
+              <div
+                key={destination}
+                className="group rounded-2xl border border-slate-200 bg-stone-50 p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/40 hover:bg-white hover:shadow-md"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gold/10 font-bold text-gold transition-colors group-hover:bg-gold group-hover:text-white">
+                  {index + 1}
+                </div>
+                <h3 className="mt-4 text-base font-bold text-slate-900">
+                  {destination}
+                </h3>
+                <p className="mt-1.5 text-xs text-slate-500">
+                  Must-visit landmark in and around {route.toCity}
+                </p>
               </div>
-              <h3 className="mt-4 text-base font-bold text-slate-900">
-                {destination}
-              </h3>
-              <p className="mt-1.5 text-xs text-slate-500">
-                Must-visit landmark in and around {route.toCity}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+      {isAyodhyaRoute && <AyodhyaAttractionsSection />}
+    </>
   );
 }
 
@@ -389,7 +409,7 @@ export function RouteDetailsSection({ route }: RouteProps) {
               <CreditCard className="h-6 w-6" />
             </div>
             <h3 className="mt-4 text-lg font-bold text-slate-900">
-              Tolls &amp; State Taxes
+              Tolls &amp; State Taxes ({details.tollEstimate})
             </h3>
             <p className="mt-2 text-sm leading-6 text-slate-600">
               {details.tollInfo}

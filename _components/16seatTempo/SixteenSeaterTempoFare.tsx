@@ -13,10 +13,10 @@ interface Props {
 }
 
 export default function SixteenSeaterTempoFare({
-  from = "Noida",
-  to = "Delhi",
-  oneWayFare = 5500,
-  roundTripFare = 9000,
+  from = "Pickup City",
+  to = "Destination",
+  oneWayFare = 3775,
+  roundTripFare = 5500,
 }: Props) {
   const bookWhatsApp = (tripType: string) => {
     const message = `Hello, I want to book a 16 Seater Tempo Traveller.

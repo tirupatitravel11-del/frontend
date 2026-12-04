@@ -8,7 +8,7 @@ const DZIRE_FITS = [
   "You're travelling for a business meeting, family visit or airport transfer",
   "You want a comfortable AC ride at an affordable fare",
   "You want more boot space than a hatchback without paying SUV prices",
-  "You want a reliable and economical car for Noida to Delhi travel",
+  "You want a reliable and economical sedan for city or highway travel",
 ];
 
 const ALTERNATIVES = [
@@ -44,7 +44,11 @@ const ALTERNATIVES = [
   },
 ];
 
-export default function DzireFitGuide({ fares }: any) {
+export default function DzireFitGuide({
+  fares,
+  from = "your pickup city",
+  to = "your destination",
+}: any) {
   return (
     <section className="bg-stone-50 py-12 sm:py-12 border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
@@ -107,12 +111,12 @@ export default function DzireFitGuide({ fares }: any) {
 
             <p className="mt-3 text-sm leading-6 text-white/90 sm:mt-4 sm:text-[15px] sm:leading-7">
               4 comfortable seats • 3 large bags • powerful AC • spacious boot
-              — an excellent balance of comfort, reliability and price for
-              Noida to Delhi travel.
+              — an excellent balance of comfort, reliability and price for{" "}
+              {from} to {to} travel.
             </p>
 
             <p className="mt-5 text-2xl font-bold sm:mt-6 sm:text-3xl">
-              ₹{fares.oneWayPrice} {" "}
+              ₹{(fares?.oneWayPrice || 0).toLocaleString("en-IN")}{" "}
               <span className="text-sm font-medium text-white/80 sm:text-base">
                 one-way
               </span>

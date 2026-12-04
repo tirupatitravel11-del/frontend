@@ -34,27 +34,12 @@ type FareRow = {
 //   },
 // ];
 
-const INCLUDED = [
-  "Fuel & driver allowance",
-  "AC in all cabs",
-  "Pickup from any Noida sector",
-  "On-time pickup guarantee",
-  "Free cancellation up to 2 hours before pickup",
-];
-
 const EXTRAS = [
-  "Tolls & parking charges (at actuals)",
-  "Night charges: ₹200 (10 PM – 6 AM)",
+  "Fastag tolls, state tax & parking charges (at actuals)",
+  "Night charges (10 PM – 6 AM) if applicable",
   "Kilometres beyond package limit",
-  "Airport entry fee (for airport drops)",
+  "Airport entry & parking fee (for airport drops)",
 ];
-
-interface FareDetailsProps {
-  from: string;
-  to: string;
-  title?: string;
-  subtitle?: string;
-}
 
 type Fare = {
   _id: string;
@@ -79,6 +64,13 @@ export default function FareDetails({
   title,
   subtitle = "Transparent, fixed pricing — the fare you see is the fare you pay. No surge pricing, no hidden charges.",
 }: FareDetailsProps) {
+  const includedItems = [
+    "Fuel & driver allowance",
+    "AC in all cabs",
+    `Doorstep pickup from any location in ${from}`,
+    "On-time pickup guarantee",
+    "Free cancellation up to 2 hours before pickup",
+  ];
   return (
     <section className="bg-white py-14">
       <div className="mx-auto max-w-7xl px-6">
@@ -152,7 +144,7 @@ export default function FareDetails({
             </h3>
 
             <ul className="mt-4 space-y-3">
-              {INCLUDED.map((item) => (
+              {includedItems.map((item) => (
                 <li
                   key={item}
                   className="flex items-start gap-3 text-[15px] leading-7 text-slate-600"
@@ -188,9 +180,8 @@ export default function FareDetails({
 
         {/* ===== Disclaimer ===== */}
         <p className="mt-6 text-center text-xs leading-6 text-slate-500">
-          * Fares apply to standard Noida–Delhi routes (up to 40 km). Tolls,
-          parking & airport entry fees are billed at actuals. Prices may vary
-          slightly during peak hours.
+          * Base package fares cover the {from}–{to} corridor. Fastag tolls,
+          state border taxes, parking &amp; airport entry fees are billed at actuals.
         </p>
       </div>
     </section>

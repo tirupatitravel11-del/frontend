@@ -29,7 +29,11 @@ const ALTERNATIVES = [
   },
 ];
 
-export default function EtiosComparison({fares}: any) {
+export default function EtiosComparison({
+  fares,
+  from = "your pickup city",
+  to = "your destination",
+}: any) {
   return (
     <section className="bg-stone-50 py-12 sm:py-12 border-b border-slate-200">
       <div className="mx-auto max-w-7xl px-6">
@@ -82,13 +86,15 @@ export default function EtiosComparison({fares}: any) {
             </h3>
 
             <p className="mt-4 text-sm leading-6 text-white/90">
-              4 comfortable seats • 595-litre boot for 3–4 large bags • Toyota
+              4 comfortable seats • spacious boot for 4 large bags • Toyota
               reliability — perfect for airport transfers, business travel and
-              family trips from Noida to Delhi.
+              family trips from {from} to {to}.
             </p>
 
             <p className="mt-6 flex items-baseline gap-2">
-              <span className="text-xl font-black">₹{fares.oneWayPrice}</span>
+              <span className="text-xl font-black">
+                ₹{(fares?.oneWayPrice || 0).toLocaleString("en-IN")}
+              </span>
               <span className="text-sm text-white/90">one-way (Etios)</span>
             </p>
 
